@@ -1,6 +1,6 @@
 # Design: NHS A&E demand forecasting
 
-_Drafted 14 December 2026. Status: **awaiting approval.**_
+_Drafted 14 December 2026. Status: **approved by Enock, 14 December 2026.**_
 
 ## 1. Problem and decision-maker
 

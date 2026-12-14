@@ -7,7 +7,12 @@ license = { text = "MIT" }
 authors = [{ name = "Enock Mulenga" }]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
     "pyyaml>=6.0",
+    "requests>=2.34.2",
+    "xlrd>=2.0.2",
 ]
 
 [dependency-groups]
@@ -39,7 +44,7 @@ ignore = ["D100", "D104"]  # module/package docstrings optional
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["D"]
+"tests/*" = ["D", "E501"]  # fixtures copy real file lines
 "notebooks/*" = ["D", "E402"]
 
 [tool.pytest.ini_options]

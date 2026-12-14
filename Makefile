@@ -1,7 +1,10 @@
-.PHONY: setup lint format test check
+.PHONY: setup data lint format test check
 
 setup:   ## Create the virtual environment and install dependencies
 	uv sync
+
+data:    ## Download NHS England files and build data/processed/panel.csv
+	uv run python -m nhs_forecast.data.build
 
 lint:    ## Static checks (PEP 8, imports, docstrings, common bugs)
 	uv run ruff check .
