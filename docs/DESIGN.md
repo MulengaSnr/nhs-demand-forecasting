@@ -1,0 +1,105 @@
+# Design: NHS A&E demand forecasting
+
+_Drafted 14 December 2026. Status: **awaiting approval.**_
+
+## 1. Problem and decision-maker
+
+**Decision-maker:** an NHS England regional urgent and emergency care (UEC) planning lead. They set the winter plan: escalation beds, extra staffing rotas and ambulance handover capacity. Most of this has to be committed 3 to 6 months ahead.
+
+**Decision supported:** how much A&E demand and how many emergency admissions to plan for, month by month, over the next 12 months, and how uncertain that figure is. The plan is set at the upper end of the range, so a prediction interval that can be trusted is worth more than a slightly better point forecast.
+
+**What this project is not:** it does not forecast 4-hour performance, which depends on capacity as well as demand. It is not a daily or hourly forecast for one hospital.
+
+## 2. Data
+
+Source: NHS England, *A&E Attendances and Emergency Admissions*, monthly provider-level CSV files. Open Government Licence v3.0. All counts are aggregates with no patient-level data.
+
+| Item | Detail |
+|---|---|
+| Unit | Provider (trust or independent sector), per calendar month |
+| Range used | **June 2015 to November 2026**, about 138 months |
+| Region | `Parent Org` column: the 7 NHS England regions in current files |
+| Size | About 190 providers a month |
+
+**Why provider files and not the national time-series workbook:** the workbook gives England totals only, and they include booked appointments from August 2020 onwards. The provider files report booked appointments in separate columns. Building the series from provider files gives a regional breakdown and a definition that stays the same over time.
+
+### Known breaks (from the publisher's notes, checked 14 Dec 2026)
+| Period | Issue | Handling |
+|---|---|---|
+| Nov 2010 to May 2015 | Estimated from weekly data | Excluded: the series starts June 2015 |
+| From Aug 2020 | Booked appointments included in the published totals | Use **unbooked** counts only, so the definition is consistent |
+| Aug 2022 to Feb 2023 | Cyber attack: shortfall in Type 3 counts | Type 3 is not a target. Flagged in the data checks |
+| Mar 2020 to about Mar 2021 | COVID-19: demand collapsed, then recovered | Compared explicitly (section 4) |
+| Before April 2020 | Older region structure (4 regions) | Map each provider's `Org Code` to its current region; trust mergers handled with a successor lookup |
+| May 2019 to May 2023 | CRS field testing | Affects 4-hour performance data only. Activity data is unaffected, so no action |
+
+## 3. Targets, horizon and metrics
+
+**Targets** (2 series × 8 geographies = 16 series):
+- **Type 1 A&E attendances, unbooked:** major emergency departments, which drive staffing.
+- **Emergency admissions via Type 1 A&E:** these drive bed demand.
+
+**Geographies:** England, plus the 7 regions. England is forecast both directly and as the sum of the regional forecasts, and the two are compared.
+
+**Horizon:** 1 to 12 months ahead, reported for horizons 1, 3, 6 and 12.
+
+**Metrics:**
+- **MASE**, scaled by the seasonal-naive in-sample error. It is unit-free, so regions of different size can be compared and averaged.
+- **Coverage of the 80% and 95% prediction intervals**, plus the **interval score** (Winkler). Calibrated intervals are the main thing the decision-maker needs (section 1).
+- MAPE is reported only as a readable extra, never used to choose between models.
+
+**Success criterion:** beat the **seasonal-naive** forecast on MASE at horizons 3 and 6 in rolling backtests, with 80% intervals covering 75% to 85% of outcomes. If no model does, the finding is that "same month last year" is hard to beat, and it is reported honestly.
+
+## 4. Evaluation protocol: fixed before any modelling
+
+- **Test set:** the last 12 months (**December 2025 to November 2026**), held out. It is evaluated **once**, at the end, with the protocol committed beforehand. The same rule was used in project 1.
+- **Development:** rolling-origin backtest on data before December 2025. Forecast origins are monthly from 2017 onwards, with an expanding window and forecasts out to 12 months ahead.
+- **COVID handling:** three options are compared in backtest: (a) train on everything, (b) add intervention dummies for March 2020 to March 2021, (c) drop that period from training. Forecast origins inside the COVID period are scored separately, so they do not dominate the averages.
+- **No leakage:** features at each origin use only data available at that origin. NHS England publishes about 6 weeks after the end of each month, so a 1-month-ahead forecast is in practice almost 2 months ahead. This is noted, and not simulated.
+
+## 5. Models
+
+| # | Model | Why |
+|---|---|---|
+| 0 | Naive, seasonal naive | Baselines every forecast has to beat |
+| 1 | ETS (Holt-Winters), per series | Standard method for monthly seasonal data |
+| 2 | SARIMA, per series | Classical alternative with likelihood-based intervals |
+| 3 | LightGBM, one model across all regions, with lag and calendar features | Learns across series. Intervals come from quantile regression or conformal residuals |
+| 4 | Bottom-up England (sum of regions) vs direct England | A simple first step towards hierarchical reconciliation |
+
+The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
+
+## 6. Deliverables
+
+- A reproducible pipeline: `make data`, then `make backtest`, then `make evaluate`
+- An EDA notebook covering seasonality, trend, the COVID shock and differences between regions
+- A backtest report: MASE by horizon, model and region, and interval coverage
+- A **Streamlit app**: choose a region and a target, then see the history, the 12-month forecast with intervals, and the backtest accuracy
+- Model card, `findings.md` for a planning lead, and the README
+
+## 7. Who writes what
+
+Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude sets up the scaffolding, writes specs and failing tests, and reviews pull requests. Commit history records who wrote each part. Commits that Claude helped write carry a `Co-Authored-By` line, and Enock's own commits do not.
+
+| Step | Work | Writes it | Est. h |
+|---|---|---|---|
+| 0 | Scaffold, design (this document) | Claude | 1 |
+| 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader; **Enock reviews and writes the region-mapping checks** | 3 |
+| 2 | EDA notebook | **Enock** | 3 |
+| 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness and failing tests; **Enock writes the metrics** | 2 |
+| 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests | 5 |
+| 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock** | 4 |
+| 6 | Commit the test protocol, then run the final test once | **Enock** runs it; Claude reviews the protocol | 1 |
+| 7 | Streamlit app | Claude, with Enock's review | 3 |
+| 8 | Findings, model card, README | **Enock** drafts; Claude edits | 3 |
+| | **Total** | | **≈ 25** |
+
+## 8. Risks
+
+| Risk | Mitigation |
+|---|---|
+| File URLs carry random suffixes and change each month | Scrape the year index pages for links, and keep a manifest of URLs with checksums |
+| Trust mergers break provider-level continuity | Forecast at region level only. Providers are just summed into regions, so only the region mapping matters |
+| Older files are `.xls` rather than CSV | Read both formats, and check totals against the national workbook |
+| Only 138 months, with a 13-month shock in the middle | Keep models simple. Report uncertainty, and do not claim more than the data supports |
+| Azure for Students may end with the course | Host the Streamlit app on Streamlit Community Cloud (free). Deployment needs approval |
