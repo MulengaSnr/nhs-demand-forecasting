@@ -59,10 +59,27 @@ def successors() -> pd.DataFrame:
 def test_panel_is_complete(panel):
     """1. Every month START..END is present once for each of GEOGRAPHIES.
 
-    Hint: ``pd.period_range(START, END, freq="M")`` gives the expected months;
-    compare against the (period, region) pairs and look for duplicates too.
+    Also checks that no row is outside the range or names an unknown
+    geography, and that no target value is missing or negative.
     """
-    pytest.skip("TODO (Enock): check 1")
+    months = [str(p) for p in pd.period_range(START, END, freq="M")]
+    expected = pd.MultiIndex.from_product(
+        [months, GEOGRAPHIES], names=["period", "region"]
+    )
+    actual = pd.MultiIndex.from_frame(panel[["period", "region"]])
+
+    duplicates = actual[actual.duplicated()].unique().tolist()
+    assert not duplicates, f"Duplicate (period, region) rows: {duplicates[:10]}"
+
+    missing = expected.difference(actual).tolist()
+    assert not missing, f"{len(missing)} missing (period, region): {missing[:10]}"
+
+    extra = actual.difference(expected).tolist()
+    assert not extra, f"{len(extra)} unexpected (period, region): {extra[:10]}"
+
+    values = panel[TARGETS]
+    assert values.notna().all().all(), "Missing target values in the panel"
+    assert (values >= 0).all().all(), "Negative target values in the panel"
 
 
 def test_no_unmapped_type1_activity(providers):
