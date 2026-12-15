@@ -1,17 +1,12 @@
-"""Forecast metrics (step 3, for Enock to write).
+"""Forecast metrics.
 
-Each function has its formula and the cases it must handle. Replace each
-``raise NotImplementedError`` until ``tests/test_metrics.py`` passes::
-
-    uv run pytest tests/test_metrics.py --no-cov
-
-All inputs are array-like of equal length unless stated otherwise, so
-``np.asarray(x, dtype=float)`` is a good first line. Each function returns one
-number as a float.
+All inputs are array-like of equal length unless stated otherwise. Each
+function returns one number as a float.
 """
 
 from __future__ import annotations
 
+import numpy as np
 from numpy.typing import ArrayLike
 
 
@@ -30,7 +25,13 @@ def seasonal_naive_scale(history: ArrayLike, season: int = 12) -> float:
         ValueError: if there are not more than ``season`` values, or if the
             scale is 0, because dividing by it would be meaningless.
     """
-    raise NotImplementedError("TODO (Enock): seasonal_naive_scale")
+    y = np.asarray(history, dtype=float)
+    if len(y) <= season:
+        raise ValueError(f"need more than {season} values, got {len(y)}")
+    scale = float(np.mean(np.abs(y[season:] - y[:-season])))
+    if scale == 0:
+        raise ValueError("the series repeats exactly each season, so the scale is 0")
+    return scale
 
 
 def mase(actual: ArrayLike, point: ArrayLike, scale: ArrayLike) -> float:
@@ -49,7 +50,8 @@ def mase(actual: ArrayLike, point: ArrayLike, scale: ArrayLike) -> float:
             regions and origins have different scales, so divide before
             taking the mean.
     """
-    raise NotImplementedError("TODO (Enock): mase")
+    actual, point, scale = (np.asarray(x, dtype=float) for x in (actual, point, scale))
+    return float(np.mean(np.abs(actual - point) / scale))
 
 
 def coverage(actual: ArrayLike, lower: ArrayLike, upper: ArrayLike) -> float:
@@ -57,7 +59,8 @@ def coverage(actual: ArrayLike, lower: ArrayLike, upper: ArrayLike) -> float:
 
     An actual exactly on a bound counts as inside.
     """
-    raise NotImplementedError("TODO (Enock): coverage")
+    actual, lower, upper = (np.asarray(x, dtype=float) for x in (actual, lower, upper))
+    return float(np.mean((actual >= lower) & (actual <= upper)))
 
 
 def interval_score(
@@ -85,4 +88,9 @@ def interval_score(
         level: interval level in percent, such as 80 or 95.
         scale: one number, or one per forecast, as in ``mase``.
     """
-    raise NotImplementedError("TODO (Enock): interval_score")
+    actual, lower, upper = (np.asarray(x, dtype=float) for x in (actual, lower, upper))
+    alpha = 1 - level / 100
+    below = np.maximum(lower - actual, 0)
+    above = np.maximum(actual - upper, 0)
+    score = (upper - lower) + (2 / alpha) * (below + above)
+    return float(np.mean(score / np.asarray(scale, dtype=float)))
