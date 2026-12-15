@@ -35,7 +35,9 @@ In `tests/test_data_checks.py`, marked `@pytest.mark.integration`. They read `pr
 4. Each successor in `trust_successors.csv` has Type 1 attendances in the month after its predecessor's `last_month_reported`, and that month really is the predecessor's last.
 5. Regional totals sum to England, for both targets.
 6. Apr 2019 to Mar 2020 England totals equal the national time-series workbook exactly, for both targets.
-7. No month-on-month change in the count per day exceeds 20% outside March to May 2020. Counts are per day because month length alone makes March about 11% higher than February. The largest change outside those months is 17%, in March 2021, so there are no exceptions to explain.
+7. No month-on-month change in the count per day exceeds 20% outside March to May 2020. Counts are per day because month length alone makes March about 11% higher than February. The largest change outside those months is 17%, in March 2021, so there are no exceptions to explain. This limit is too loose to catch one missing trust; see the known gaps below.
+
+**Known gaps, not yet filled** (the agreed method is in `docs/DESIGN.md`, section 2; found in `notebooks/01_eda.ipynb`, section 7). These trusts are missing, or only partly reported, in the published files: Sheffield Teaching Hospitals (`RHQ`), October 2015 to April 2016; Rotherham (`RFR`), November and December 2016; East and North Hertfordshire (`RWH`), September and October 2017. Their regions are 2% to 6% too low in those months.
 
 **For check 6,** download "Monthly A&E Time Series" (XLS) from the source page into `external/`, keeping its `Monthly-AE-Time-Series...` file name. The check skips without it.
 

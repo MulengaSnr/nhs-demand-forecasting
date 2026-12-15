@@ -31,7 +31,18 @@ Source: NHS England, *A&E Attendances and Emergency Admissions*, monthly provide
 | Aug 2022 to Feb 2023 | Cyber attack: shortfall in Type 3 counts | Type 3 is not a target. Flagged in the data checks |
 | Mar 2020 to about Mar 2021 | COVID-19: demand collapsed, then recovered | Compared explicitly (section 4) |
 | Before April 2020 | Older region structure (4 regions) | Map each provider's `Org Code` to its current region; trust mergers handled with a successor lookup |
+| Oct 2015 to Apr 2016; Nov to Dec 2016; Sep to Oct 2017 | Returns missing or incomplete for Sheffield Teaching Hospitals, Rotherham, and East and North Hertfordshire. Their regions are 2% to 6% too low | Found in the EDA (section 7). Fill them before step 3, as described below the table |
 | May 2019 to May 2023 | CRS field testing | Affects 4-hour performance data only. Activity data is unaffected, so no action |
+
+**Filling missing returns** (agreed 15 December 2026, before any modelling). For each missing or part-reported month at those three trusts, and for each target:
+
+> estimate = the trust's count per day in the same month a year later × (rest of region this month ÷ rest of region a year later)
+
+- "Rest of region" leaves out all three trusts, so one gap does not affect the estimate for another.
+- A part-reported month is replaced in full.
+- Filled months are marked in the data, and England is the sum of the filled regions.
+- No other trust is changed. Sudden jumps in a trust's published figures are kept.
+- An eighth data check will flag any other trust that is missing for a month.
 
 ## 3. Targets, horizon and metrics
 
@@ -54,7 +65,7 @@ Source: NHS England, *A&E Attendances and Emergency Admissions*, monthly provide
 
 - **Test set:** the last 12 months (**December 2025 to November 2026**), held out. It is evaluated **once**, at the end, with the protocol committed beforehand. The same rule was used in project 1.
 - **Development:** rolling-origin backtest on data before December 2025. Forecast origins are monthly from 2017 onwards, with an expanding window and forecasts out to 12 months ahead.
-- **COVID handling:** three options are compared in backtest: (a) train on everything, (b) add intervention dummies for March 2020 to March 2021, (c) drop that period from training. Forecast origins inside the COVID period are scored separately, so they do not dominate the averages.
+- **COVID handling:** three options are compared in backtest: (a) train on everything, (b) add three intervention dummies, one per phase: first wave (March to June 2020), summer 2020 (July to October 2020) and second wave (November 2020 to March 2021), (c) drop that period from training. Forecast origins inside the COVID period are scored separately, so they do not dominate the averages. _The phases were agreed on 15 December 2026, before any modelling; see `notebooks/01_eda.ipynb`, section 4._
 - **No leakage:** features at each origin use only data available at that origin. NHS England publishes about 6 weeks after the end of each month, so a 1-month-ahead forecast is in practice almost 2 months ahead. This is noted, and not simulated.
 
 ## 5. Models
@@ -85,7 +96,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 |---|---|---|---|
 | 0 | Scaffold, design (this document) | Claude | 1 |
 | 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks; **Enock reviews** | 3 |
-| 2 | EDA notebook | **Enock** | 3 |
+| 2 | EDA notebook | Claude writes it, at Enock's request (changed 15 Dec 2026); **Enock reviews** | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness and failing tests; **Enock writes the metrics** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests | 5 |
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock** | 4 |

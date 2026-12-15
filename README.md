@@ -2,7 +2,7 @@
 
 Monthly forecasts of A&E attendances and emergency admissions for England and the 7 NHS regions, with prediction intervals and honest backtesting. Built on public NHS England statistics.
 
-> **Status: in progress (step 0, design).** See [`docs/DESIGN.md`](docs/DESIGN.md) for the plan, the evaluation protocol and the data issues it handles.
+> **Status: in progress (step 2, exploratory analysis).** See [`docs/DESIGN.md`](docs/DESIGN.md) for the plan, the evaluation protocol and the data issues it handles.
 
 **Problem:** regional urgent and emergency care planners commit winter capacity months ahead. They need to know how much demand to expect, and how uncertain that estimate is.
 
@@ -12,9 +12,10 @@ NHS England, *A&E Attendances and Emergency Admissions*, monthly provider files,
 ## Run it
 ```bash
 uv sync
+make data         # download the NHS England files and build the panel
 make check        # lint + tests
 ```
-Data download and modelling commands will be added as the steps land.
+Modelling commands will be added as the steps land.
 
 ## Next steps
-Step 1: download the provider files and build the regional panel.
+Step 2: finish the exploratory notebook, `notebooks/01_eda.ipynb`. Step 3: build the backtest harness.
