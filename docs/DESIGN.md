@@ -31,7 +31,7 @@ Source: NHS England, *A&E Attendances and Emergency Admissions*, monthly provide
 | Aug 2022 to Feb 2023 | Cyber attack: shortfall in Type 3 counts | Type 3 is not a target. Flagged in the data checks |
 | Mar 2020 to about Mar 2021 | COVID-19: demand collapsed, then recovered | Compared explicitly (section 4) |
 | Before April 2020 | Older region structure (4 regions) | Map each provider's `Org Code` to its current region; trust mergers handled with a successor lookup |
-| Oct 2015 to Apr 2016; Nov to Dec 2016; Sep to Oct 2017 | Returns missing or incomplete for Sheffield Teaching Hospitals, Rotherham, and East and North Hertfordshire. Their regions are 2% to 6% too low | Found in the EDA (section 7). Fill them before step 3, as described below the table |
+| Oct 2015 to Apr 2016; Nov to Dec 2016; Sep to Oct 2017 | Returns missing or incomplete for Sheffield Teaching Hospitals, Rotherham, and East and North Hertfordshire. Their regions are 2% to 6% too low | Found in the EDA (section 7). Filled with estimates, as described below the table |
 | May 2019 to May 2023 | CRS field testing | Affects 4-hour performance data only. Activity data is unaffected, so no action |
 
 **Filling missing returns** (agreed 15 December 2026, before any modelling). For each missing or part-reported month at those three trusts, and for each target:
@@ -42,7 +42,9 @@ Source: NHS England, *A&E Attendances and Emergency Admissions*, monthly provide
 - A part-reported month is replaced in full.
 - Filled months are marked in the data, and England is the sum of the filled regions.
 - No other trust is changed. Sudden jumps in a trust's published figures are kept.
-- An eighth data check will flag any other trust that is missing for a month.
+- An eighth data check flags any other trust that is missing for a month.
+
+_Accuracy, tested on months before COVID where the true figure is known:_ for a single trust, the typical error is about 3% for attendances and 4% to 6% for admissions, which is well under 1% of a region. **One known weakness:** Rotherham's attendances rose by about a quarter in July 2017, between the missing months and the year used to estimate them. Its two attendance estimates are therefore about 27% too high, which adds just under 1% to the region in November and December 2016.
 
 ## 3. Targets, horizon and metrics
 
@@ -95,7 +97,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | Step | Work | Writes it | Est. h |
 |---|---|---|---|
 | 0 | Scaffold, design (this document) | Claude | 1 |
-| 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks; **Enock reviews** | 3 |
+| 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks and the filling of missing returns; **Enock reviews** | 3 |
 | 2 | EDA notebook | Claude writes it, at Enock's request (changed 15 Dec 2026); **Enock reviews** | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness and failing tests; **Enock writes the metrics** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests | 5 |

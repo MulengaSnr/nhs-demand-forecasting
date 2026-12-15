@@ -36,6 +36,11 @@ ATTENDANCES, ADMISSIONS = TARGETS
 MAX_DAILY_CHANGE = 0.20
 COVID_SHOCK = ["2020-03", "2020-04", "2020-05"]
 
+# Check 8: a trust of at least this size, in attendances a month, should never
+# fall below this share of its usual level for a month.
+SMALLEST_TRUST = 2000
+LOWEST_SHARE = 0.5
+
 # National workbook column header for each target.
 WORKBOOK_COLUMNS = {
     ATTENDANCES: "Type 1 Departments - Major A&E",
@@ -59,6 +64,12 @@ def panel() -> pd.DataFrame:
 def providers() -> pd.DataFrame:
     """Provider-month table, including the mapped ``region`` column."""
     return _read(PROCESSED / "providers.csv", dtype={"period": "string"})
+
+
+@pytest.fixture(scope="module")
+def filled_returns() -> pd.DataFrame:
+    """Estimated trust-months, with the published values they replace."""
+    return _read(PROCESSED / "filled_returns.csv", dtype={"period": "string"})
 
 
 @pytest.fixture(scope="module")
@@ -195,3 +206,54 @@ def test_no_unexplained_jumps(panel):
         large = large[large.abs() > MAX_DAILY_CHANGE]
         jumps += [f"{target} {key}: {value:+.1%}" for key, value in large.items()]
     assert not jumps, f"Unexplained jumps: {jumps}"
+
+
+def _missing_returns(providers: pd.DataFrame) -> set[tuple[str, str]]:
+    """Find trust-months with no, or far too few, Type 1 attendances.
+
+    Each month is compared with the trust's median over the 25 months around
+    it. Only gaps inside a trust's reporting life can be seen, so a trust that
+    stops for good is not flagged. The COVID period is skipped.
+    """
+    months = [str(p) for p in pd.period_range(START, END, freq="M")]
+    wide = providers.pivot_table(
+        index="period", columns="org_code", values=ATTENDANCES, aggfunc="sum"
+    )
+    wide = wide.reindex(months).fillna(0)
+    covid_start, covid_end = CONFIG["covid_period"]
+    found = set()
+    for code, series in wide.items():
+        active = series[series > 0]
+        if active.empty or active.median() < SMALLEST_TRUST:
+            continue
+        life = series.loc[active.index.min() : active.index.max()]
+        usual = life.where(life > 0).rolling(25, center=True, min_periods=6).median()
+        low = life < LOWEST_SHARE * usual
+        low &= (life.index < covid_start) | (life.index > covid_end)
+        found |= {(code, period) for period in life.index[low]}
+    return found
+
+
+def test_missing_returns_are_known_and_filled(providers, filled_returns, panel):
+    """8. Every trust missing for a month is listed, filled and marked.
+
+    If this fails on a new trust, find out why it is missing, then add it to
+    ``configs/missing_returns.csv`` and data/README.md.
+    """
+    listed = set(zip(filled_returns["org_code"], filled_returns["period"], strict=True))
+    unlisted = sorted(_missing_returns(providers) - listed)
+    assert not unlisted, f"Missing returns not filled: {unlisted}"
+
+    expected = set(zip(filled_returns["region"], filled_returns["period"], strict=True))
+    expected |= {(ENGLAND, period) for period in filled_returns["period"]}
+    marked = panel[panel["filled"]]
+    assert set(zip(marked["region"], marked["period"], strict=True)) == expected
+
+    # The panel must equal published totals plus exactly what was filled in.
+    added = (
+        filled_returns[TARGETS].to_numpy()
+        - filled_returns[[f"published_{t}" for t in TARGETS]].to_numpy()
+    )
+    published = providers.loc[providers["region"] != UNMAPPED, TARGETS].sum()
+    england = panel.loc[panel["region"] == ENGLAND, TARGETS].sum()
+    assert (england - published).tolist() == added.sum(axis=0).tolist()
