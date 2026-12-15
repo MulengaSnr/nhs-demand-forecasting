@@ -85,7 +85,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 |---|---|---|---|
 | 0 | Scaffold, design (this document) | Claude | 1 |
 | 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks; **Enock reviews** | 3 |
-| 2 | EDA notebook | Claude writes the outline and, at Enock's request (changed 15 Dec 2026), sections 1 and 2; **Enock** writes sections 3 to 8 | 3 |
+| 2 | EDA notebook | Claude writes the outline and, at Enock's request (changed 15 Dec 2026), sections 1 to 3; **Enock** writes sections 4 to 8 | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness and failing tests; **Enock writes the metrics** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests | 5 |
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock** | 4 |
