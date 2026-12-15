@@ -31,6 +31,7 @@ Source: NHS England, *A&E Attendances and Emergency Admissions*, monthly provide
 | Aug 2022 to Feb 2023 | Cyber attack: shortfall in Type 3 counts | Type 3 is not a target. Flagged in the data checks |
 | Mar 2020 to about Mar 2021 | COVID-19: demand collapsed, then recovered | Compared explicitly (section 4) |
 | Before April 2020 | Older region structure (4 regions) | Map each provider's `Org Code` to its current region; trust mergers handled with a successor lookup |
+| Oct 2015 to Apr 2016; Nov to Dec 2016; Sep to Oct 2017 | Returns missing or incomplete for Sheffield Teaching Hospitals, Rotherham, and East and North Hertfordshire. Their regions are 2% to 6% too low | Found in the EDA (section 7). **To be decided before step 3:** how to fill them |
 | May 2019 to May 2023 | CRS field testing | Affects 4-hour performance data only. Activity data is unaffected, so no action |
 
 ## 3. Targets, horizon and metrics
@@ -85,7 +86,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 |---|---|---|---|
 | 0 | Scaffold, design (this document) | Claude | 1 |
 | 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks; **Enock reviews** | 3 |
-| 2 | EDA notebook | Claude writes the outline and, at Enock's request (changed 15 Dec 2026), sections 1 to 5; **Enock** writes sections 6 to 8 | 3 |
+| 2 | EDA notebook | Claude writes the outline and, at Enock's request (changed 15 Dec 2026), sections 1 to 7; **Enock** writes section 8 | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness and failing tests; **Enock writes the metrics** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests | 5 |
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock** | 4 |
