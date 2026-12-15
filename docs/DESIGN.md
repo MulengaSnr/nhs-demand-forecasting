@@ -70,6 +70,9 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 - **COVID handling:** three options are compared in backtest: (a) train on everything, (b) add three intervention dummies, one per phase: first wave (March to June 2020), summer 2020 (July to October 2020) and second wave (November 2020 to March 2021), (c) drop that period from training. Forecast origins inside the COVID period are scored separately, so they do not dominate the averages. _The phases were agreed on 15 December 2026, before any modelling; see `notebooks/01_eda.ipynb`, section 4._
 - **No leakage:** features at each origin use only data available at that origin. NHS England publishes about 6 weeks after the end of each month, so a 1-month-ahead forecast is in practice almost 2 months ahead. This is noted, and not simulated.
 - **One small exception to "no leakage":** the filled returns (section 2) are estimated from figures a year later. Origins from January 2017 to late 2018 can therefore see a trace of the future in up to 11 trust-months, each about 2% to 6% of one region. Every model sees the same data, so comparisons stay fair. The final test is not affected.
+- **Scoring rules** (agreed 15 December 2026, before any model was run):
+    - Forecasts made before the COVID period for months inside it are scored separately, like those made during it. No model could have foreseen them. The main results use the remaining, "normal" forecasts.
+    - Months where a region's actual is partly an estimate (section 2) are not scored, because being close to an estimate says nothing about accuracy.
 - **Harness:** `src/nhs_forecast/evaluation/backtest.py`. An origin is the last month a model may see. Each model gets a copy of the data up to its origin and returns monthly counts; incomplete forecasts, crossed intervals and panels that include test months are refused.
 
 ## 5. Models
