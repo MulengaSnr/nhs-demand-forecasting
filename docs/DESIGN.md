@@ -54,7 +54,7 @@ Source: NHS England, *A&E Attendances and Emergency Admissions*, monthly provide
 
 - **Test set:** the last 12 months (**December 2025 to November 2026**), held out. It is evaluated **once**, at the end, with the protocol committed beforehand. The same rule was used in project 1.
 - **Development:** rolling-origin backtest on data before December 2025. Forecast origins are monthly from 2017 onwards, with an expanding window and forecasts out to 12 months ahead.
-- **COVID handling:** three options are compared in backtest: (a) train on everything, (b) add intervention dummies for March 2020 to March 2021, (c) drop that period from training. Forecast origins inside the COVID period are scored separately, so they do not dominate the averages.
+- **COVID handling:** three options are compared in backtest: (a) train on everything, (b) add three intervention dummies, one per phase: first wave (March to June 2020), summer 2020 (July to October 2020) and second wave (November 2020 to March 2021), (c) drop that period from training. Forecast origins inside the COVID period are scored separately, so they do not dominate the averages. _The phases were agreed on 15 December 2026, before any modelling; see `notebooks/01_eda.ipynb`, section 4._
 - **No leakage:** features at each origin use only data available at that origin. NHS England publishes about 6 weeks after the end of each month, so a 1-month-ahead forecast is in practice almost 2 months ahead. This is noted, and not simulated.
 
 ## 5. Models
@@ -85,7 +85,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 |---|---|---|---|
 | 0 | Scaffold, design (this document) | Claude | 1 |
 | 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks; **Enock reviews** | 3 |
-| 2 | EDA notebook | Claude writes the outline and, at Enock's request (changed 15 Dec 2026), sections 1 to 4; **Enock** writes sections 5 to 8 | 3 |
+| 2 | EDA notebook | Claude writes the outline and, at Enock's request (changed 15 Dec 2026), sections 1 to 5; **Enock** writes sections 6 to 8 | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness and failing tests; **Enock writes the metrics** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests | 5 |
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock** | 4 |
