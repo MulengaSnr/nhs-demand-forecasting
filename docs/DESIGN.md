@@ -85,6 +85,8 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 | 3 | LightGBM, one model across all regions, with lag and calendar features | Learns across series. Intervals come from quantile regression or conformal residuals |
 | 4 | Bottom-up England (sum of regions) vs direct England | A simple first step towards hierarchical reconciliation |
 
+**Seasonal naive intervals** (agreed 15 December 2026, before the model was scored): a normal spread on the log of counts per day, sized by the root mean square of past year-on-year misses, separately for each region. Percentiles of past misses were the alternative, but the first origin has only 8 of them, too few for a 95% interval. The COVID months will widen these intervals, and the COVID comparison (section 4) will measure by how much.
+
 The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
 
 ## 6. Deliverables
