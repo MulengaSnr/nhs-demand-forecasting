@@ -7,7 +7,7 @@ Raw and processed data are **not committed** (see `.gitignore`). Run `make data`
 | Dataset | Source (URL) | Licence | Retrieved | Contains personal data? | Notes |
 |---|---|---|---|---|---|
 | A&E Attendances and Emergency Admissions, monthly provider files | https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/ | Open Government Licence v3.0 | 14 Dec 2026 (see `raw/manifest.json`) | No: aggregate counts per provider per month | June 2015 to November 2026; see `docs/DESIGN.md` for series breaks |
-| Monthly A&E time series (England) | same page | Open Government Licence v3.0 | not yet downloaded | No | Planned check for Apr 2019 to Mar 2020, the months whose CSVs carry no TOTAL row |
+| Monthly A&E time series (England) | same page | Open Government Licence v3.0 | 15 Dec 2026 (November 2026 edition), by hand into `external/` | No | Check 6: Apr 2019 to Mar 2020, the months whose CSVs carry no TOTAL row. From August 2020 its attendances include booked appointments, so they are higher than the panel's |
 
 ## Folders
 - `raw/` – untouched source files, never edited by hand
@@ -27,15 +27,17 @@ Raw and processed data are **not committed** (see `.gitignore`). Run `make data`
 
 **Checks run on 14 Dec 2026.** For the 126 months whose file has a published England or TOTAL row, the provider sums equal it exactly, for both targets. Regions sum exactly to England.
 
-### Region-mapping checks: Enock to write (step 1)
-Write these in `tests/test_data_checks.py`, marked `@pytest.mark.integration`, reading `processed/`:
+### Data checks (step 1)
+In `tests/test_data_checks.py`, marked `@pytest.mark.integration`. They read `processed/`, so they skip in CI. Run them with `uv run pytest -m integration tests/test_data_checks.py`. All 7 passed on 15 Dec 2026.
 1. Every month from 2015-06 to 2026-11 is present for England and all 7 regions, with no gaps or duplicates.
-2. No provider with Type 1 activity is `UNMAPPED`.
+2. No provider with Type 1 activity is `UNMAPPED`, except the single admission at `NEH06`.
 3. Each provider maps to exactly one region across all months.
-4. Each successor in `trust_successors.csv` reports in the month after its predecessor's `last_month_reported` (or already existed).
+4. Each successor in `trust_successors.csv` has Type 1 attendances in the month after its predecessor's `last_month_reported`, and that month really is the predecessor's last.
 5. Regional totals sum to England, for both targets.
-6. Apr 2019 to Mar 2020 England totals match the national time-series workbook.
-7. No region's month-on-month change exceeds a threshold you choose (say 30%) outside March to May 2020; list any that do and explain them.
+6. Apr 2019 to Mar 2020 England totals equal the national time-series workbook exactly, for both targets.
+7. No month-on-month change in the count per day exceeds 20% outside March to May 2020. Counts are per day because month length alone makes March about 11% higher than February. The largest change outside those months is 17%, in March 2021, so there are no exceptions to explain.
+
+**For check 6,** download "Monthly A&E Time Series" (XLS) from the source page into `external/`, keeping its `Monthly-AE-Time-Series...` file name. The check skips without it.
 
 ## Data protection
 Only public, synthetic or properly licensed data is used. No real patient, client or employer data. Where a dataset relates to people, note the lawful basis or anonymisation status and any UK GDPR considerations.

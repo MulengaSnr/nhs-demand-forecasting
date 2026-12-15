@@ -84,7 +84,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | Step | Work | Writes it | Est. h |
 |---|---|---|---|
 | 0 | Scaffold, design (this document) | Claude | 1 |
-| 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader; **Enock reviews and writes the region-mapping checks** | 3 |
+| 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks; **Enock reviews** | 3 |
 | 2 | EDA notebook | **Enock** | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness and failing tests; **Enock writes the metrics** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests | 5 |
