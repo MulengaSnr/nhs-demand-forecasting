@@ -61,7 +61,7 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 - **Coverage of the 80% and 95% prediction intervals**, plus the **interval score** (Winkler). Calibrated intervals are the main thing the decision-maker needs (section 1).
 - MAPE is reported only as a readable extra, never used to choose between models.
 
-**Success criterion:** beat the **seasonal-naive** forecast on MASE at horizons 3 and 6 in rolling backtests, with 80% intervals covering 75% to 85% of outcomes. If no model does, the finding is that "same month last year" is hard to beat, and it is reported honestly.
+**Success criterion:** beat the **seasonal-naive** forecast on MASE at horizons 3 and 6 in rolling backtests, on the recent group (section 4), with 80% intervals covering 75% to 85% of outcomes. If no model does, the finding is that "same month last year" is hard to beat, and it is reported honestly.
 
 ## 4. Evaluation protocol: fixed before any modelling
 
@@ -71,9 +71,13 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 - **No leakage:** features at each origin use only data available at that origin. NHS England publishes about 6 weeks after the end of each month, so a 1-month-ahead forecast is in practice almost 2 months ahead. This is noted, and not simulated.
 - **One small exception to "no leakage":** the filled returns (section 2) are estimated from figures a year later. Origins from January 2017 to late 2018 can therefore see a trace of the future in up to 11 trust-months, each about 2% to 6% of one region. Every model sees the same data, so comparisons stay fair. The final test is not affected.
 - **Scoring rules** (agreed 15 December 2026, before any model was run):
-    - Forecasts made before the COVID period for months inside it are scored separately, like those made during it. No model could have foreseen them. The main results use the remaining, "normal" forecasts.
+    - Forecasts made before the COVID period for months inside it are scored separately, like those made during it. No model could have foreseen them.
+    - The remaining forecasts are reported in three groups and never averaged together: **before COVID** (months up to February 2020), **recovery** (April 2021 to March 2022, when "same month last year" was a COVID month) and **recent** (April 2022 onwards). Recent is the main result, because it is closest to what a planner faces now.
     - Months where a region's actual is partly an estimate (section 2) are not scored, because being close to an estimate says nothing about accuracy.
 - **Harness:** `src/nhs_forecast/evaluation/backtest.py`. An origin is the last month a model may see. Each model gets a copy of the data up to its origin and returns monthly counts; incomplete forecasts, crossed intervals and panels that include test months are refused.
+
+- **Why there are three groups** (changed 15 December 2026, **after** seeing the seasonal naive scores, and before any other model was run): these forecasts were first averaged as one "normal" group. Its 80% coverage of 82% to 88% looked good, but mixed intervals that were too narrow before COVID with ones that were far too wide after it.
+- **Reading MASE after COVID:** its scale includes the COVID months, so for attendances it more than triples, and MASE falls without the forecasts getting better. Compare models with seasonal naive inside the same group, not with 1 and not between groups.
 
 ## 5. Models
 

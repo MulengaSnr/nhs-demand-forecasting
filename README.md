@@ -13,9 +13,9 @@ NHS England, *A&E Attendances and Emergency Admissions*, monthly provider files,
 ```bash
 uv sync
 make data         # download the NHS England files and build the panel
+make backtest     # score the models on past data, saved in reports/
 make check        # lint + tests
 ```
-Modelling commands will be added as the steps land.
 
 ## Next steps
 Step 4: baselines, ETS and SARIMA. Step 5: LightGBM across all regions.

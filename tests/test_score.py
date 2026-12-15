@@ -7,7 +7,7 @@ from nhs_forecast.evaluation.score import add_scale, summarise
 
 
 def make_results():
-    """Two normal forecasts, one COVID forecast and one with a filled actual."""
+    """Two recent forecasts, one COVID forecast and one with a filled actual."""
     return pd.DataFrame(
         {
             "target": "y",
@@ -21,7 +21,7 @@ def make_results():
             "upper_95": 120,
             "actual": [100, 110, 100, 100],
             "filled": [False, False, False, True],
-            "phase": ["normal", "normal", "covid_origin", "normal"],
+            "phase": ["recent", "recent", "covid_origin", "recent"],
             "scale": [10.0, 20.0, 10.0, 10.0],
         }
     )
@@ -29,13 +29,13 @@ def make_results():
 
 def test_summarise_separates_phases_and_skips_filled_actuals():
     out = summarise(make_results()).set_index("phase")
-    assert out["forecasts"].to_dict() == {"covid_origin": 1, "normal": 2}
+    assert out["forecasts"].to_dict() == {"covid_origin": 1, "recent": 2}
     # Errors 10/10 and 30/20.
-    assert out.loc["normal", "mase"] == pytest.approx(1.25)
-    assert out.loc["normal", "coverage_80"] == pytest.approx(0.5)
-    assert out.loc["normal", "coverage_95"] == pytest.approx(1)
+    assert out.loc["recent", "mase"] == pytest.approx(1.25)
+    assert out.loc["recent", "coverage_80"] == pytest.approx(0.5)
+    assert out.loc["recent", "coverage_95"] == pytest.approx(1)
     # 15/10, and (15 + 10 * 5)/20.
-    assert out.loc["normal", "interval_score_80"] == pytest.approx(2.375)
+    assert out.loc["recent", "interval_score_80"] == pytest.approx(2.375)
 
 
 def test_scale_uses_only_months_up_to_the_origin():
