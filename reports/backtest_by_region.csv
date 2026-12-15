@@ -1,4 +1,8 @@
 model,target,region,phase,horizon,forecasts,mase,coverage_80,interval_score_80,coverage_95,interval_score_95
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,before_covid,1,35,0.9658,0.8286,4.3456,0.9429,6.0303
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,before_covid,3,33,1.0176,0.8182,4.6734,0.9394,6.4328
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,before_covid,6,30,1.0583,0.8,4.8883,0.9,6.5817
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,before_covid,12,26,1.1389,0.7308,4.9779,0.9231,5.7272
 seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,covid_origin,1,13,4.2144,0.2308,25.1145,0.4615,57.9317
 seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,covid_origin,3,13,3.6963,0.2308,19.9618,0.3846,35.9321
 seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,covid_origin,6,13,3.5976,0.2308,19.5285,0.3846,36.1498
@@ -7,10 +11,17 @@ seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,covid_target,1,1,8.162
 seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,covid_target,3,3,10.3552,0.0,90.8793,0.0,323.0002
 seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,covid_target,6,6,7.8104,0.0,65.2591,0.0,219.9742
 seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,covid_target,12,12,7.4301,0.0,61.4329,0.0,204.5905
-seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,normal,1,90,0.8179,0.8889,4.9098,0.9667,6.7827
-seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,normal,3,86,0.7784,0.907,4.7932,0.9767,6.8305
-seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,normal,6,80,0.7603,0.9,4.9,0.9625,6.9074
-seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,normal,12,70,0.649,0.9,4.8252,0.9714,6.7229
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,recent,1,44,0.3753,1.0,4.7354,1.0,7.3063
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,recent,3,44,0.3705,1.0,4.7234,1.0,7.2892
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,recent,6,44,0.3647,1.0,4.7137,1.0,7.2758
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,recent,12,44,0.3595,1.0,4.735,1.0,7.3113
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,recovery,1,11,2.1179,0.6364,7.4029,0.9091,7.0823
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,recovery,3,9,1.8962,0.7778,5.5734,1.0,6.0464
+seasonal_naive,type1_attendances_unbooked,EAST OF ENGLAND,recovery,6,6,2.1714,0.6667,6.3252,1.0,5.8345
+seasonal_naive,type1_attendances_unbooked,ENGLAND,before_covid,1,35,1.0655,0.7143,5.3209,0.9143,7.4648
+seasonal_naive,type1_attendances_unbooked,ENGLAND,before_covid,3,33,1.0932,0.7273,5.8546,0.8788,8.9877
+seasonal_naive,type1_attendances_unbooked,ENGLAND,before_covid,6,30,1.1773,0.6667,6.2548,0.8667,9.153
+seasonal_naive,type1_attendances_unbooked,ENGLAND,before_covid,12,26,1.3104,0.6154,7.0197,0.7308,8.9967
 seasonal_naive,type1_attendances_unbooked,ENGLAND,covid_origin,1,13,4.9842,0.2308,30.7616,0.3846,72.9819
 seasonal_naive,type1_attendances_unbooked,ENGLAND,covid_origin,3,13,4.2791,0.2308,23.8836,0.3077,45.0494
 seasonal_naive,type1_attendances_unbooked,ENGLAND,covid_origin,6,13,4.1731,0.2308,23.1748,0.3077,42.0551
@@ -19,10 +30,17 @@ seasonal_naive,type1_attendances_unbooked,ENGLAND,covid_target,1,1,10.7207,0.0,9
 seasonal_naive,type1_attendances_unbooked,ENGLAND,covid_target,3,3,14.1125,0.0,127.9532,0.0,469.5276
 seasonal_naive,type1_attendances_unbooked,ENGLAND,covid_target,6,6,10.9261,0.0,96.0315,0.0,341.6494
 seasonal_naive,type1_attendances_unbooked,ENGLAND,covid_target,12,12,10.6562,0.0,93.2339,0.0,330.1181
-seasonal_naive,type1_attendances_unbooked,ENGLAND,normal,1,90,0.8806,0.8333,5.4256,0.9556,7.6663
-seasonal_naive,type1_attendances_unbooked,ENGLAND,normal,3,86,0.8265,0.8488,5.3278,0.9535,8.0057
-seasonal_naive,type1_attendances_unbooked,ENGLAND,normal,6,80,0.8171,0.825,5.5107,0.95,8.0757
-seasonal_naive,type1_attendances_unbooked,ENGLAND,normal,12,70,0.7163,0.8571,5.7202,0.9,8.1527
+seasonal_naive,type1_attendances_unbooked,ENGLAND,recent,1,44,0.3795,1.0,4.9359,1.0,7.6222
+seasonal_naive,type1_attendances_unbooked,ENGLAND,recent,3,44,0.3753,1.0,4.9254,1.0,7.6073
+seasonal_naive,type1_attendances_unbooked,ENGLAND,recent,6,44,0.3696,1.0,4.9186,1.0,7.5986
+seasonal_naive,type1_attendances_unbooked,ENGLAND,recent,12,44,0.3652,1.0,4.9524,1.0,7.6539
+seasonal_naive,type1_attendances_unbooked,ENGLAND,recovery,1,11,2.2966,0.5455,7.7171,0.9091,8.4838
+seasonal_naive,type1_attendances_unbooked,ENGLAND,recovery,3,9,2.0546,0.5556,5.3635,1.0,6.3526
+seasonal_naive,type1_attendances_unbooked,ENGLAND,recovery,6,6,2.2981,0.3333,6.1321,1.0,6.1875
+seasonal_naive,type1_attendances_unbooked,LONDON,before_covid,1,37,0.9159,0.8378,4.0606,0.9459,4.8746
+seasonal_naive,type1_attendances_unbooked,LONDON,before_covid,3,35,0.879,0.8286,4.031,0.9143,5.1242
+seasonal_naive,type1_attendances_unbooked,LONDON,before_covid,6,32,0.897,0.8125,4.1613,0.9062,5.2969
+seasonal_naive,type1_attendances_unbooked,LONDON,before_covid,12,26,0.9209,0.8077,4.0233,0.9231,4.756
 seasonal_naive,type1_attendances_unbooked,LONDON,covid_origin,1,13,5.4337,0.1538,33.9158,0.3077,81.7926
 seasonal_naive,type1_attendances_unbooked,LONDON,covid_origin,3,13,4.6642,0.0769,26.6706,0.3077,52.34
 seasonal_naive,type1_attendances_unbooked,LONDON,covid_origin,6,13,4.3957,0.2308,24.9222,0.3077,46.3886
@@ -31,10 +49,17 @@ seasonal_naive,type1_attendances_unbooked,LONDON,covid_target,1,1,13.1818,0.0,11
 seasonal_naive,type1_attendances_unbooked,LONDON,covid_target,3,3,17.0446,0.0,158.4323,0.0,595.0769
 seasonal_naive,type1_attendances_unbooked,LONDON,covid_target,6,6,13.7764,0.0,126.0054,0.0,466.1878
 seasonal_naive,type1_attendances_unbooked,LONDON,covid_target,12,12,12.3224,0.0,111.6119,0.0,409.0937
-seasonal_naive,type1_attendances_unbooked,LONDON,normal,1,92,0.8292,0.8587,4.9349,0.9674,6.5426
-seasonal_naive,type1_attendances_unbooked,LONDON,normal,3,88,0.7585,0.875,4.6762,0.9659,6.4854
-seasonal_naive,type1_attendances_unbooked,LONDON,normal,6,82,0.7221,0.878,4.7693,0.9634,6.6067
-seasonal_naive,type1_attendances_unbooked,LONDON,normal,12,70,0.57,0.9286,4.6073,0.9714,6.6001
+seasonal_naive,type1_attendances_unbooked,LONDON,recent,1,44,0.3708,1.0,4.9233,1.0,7.6357
+seasonal_naive,type1_attendances_unbooked,LONDON,recent,3,44,0.3672,1.0,4.9139,1.0,7.6232
+seasonal_naive,type1_attendances_unbooked,LONDON,recent,6,44,0.3632,1.0,4.9094,1.0,7.619
+seasonal_naive,type1_attendances_unbooked,LONDON,recent,12,44,0.3627,1.0,4.9524,1.0,7.6899
+seasonal_naive,type1_attendances_unbooked,LONDON,recovery,1,11,2.3709,0.3636,7.9217,0.9091,7.781
+seasonal_naive,type1_attendances_unbooked,LONDON,recovery,3,9,2.2032,0.4444,6.0237,1.0,6.216
+seasonal_naive,type1_attendances_unbooked,LONDON,recovery,6,6,2.4212,0.3333,6.9847,1.0,6.1691
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,before_covid,1,37,1.108,0.7568,5.2765,0.8919,7.5113
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,before_covid,3,35,1.1938,0.7429,5.829,0.8857,9.1111
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,before_covid,6,32,1.2702,0.6875,6.3464,0.8438,9.934
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,before_covid,12,26,1.4265,0.6154,7.4646,0.6923,10.5829
 seasonal_naive,type1_attendances_unbooked,MIDLANDS,covid_origin,1,13,4.2941,0.2308,25.776,0.4615,58.5171
 seasonal_naive,type1_attendances_unbooked,MIDLANDS,covid_origin,3,13,3.7547,0.2308,20.5539,0.3077,37.1608
 seasonal_naive,type1_attendances_unbooked,MIDLANDS,covid_origin,6,13,3.6233,0.2308,19.795,0.3846,34.1508
@@ -43,10 +68,17 @@ seasonal_naive,type1_attendances_unbooked,MIDLANDS,covid_target,1,1,7.4568,0.0,6
 seasonal_naive,type1_attendances_unbooked,MIDLANDS,covid_target,3,3,10.3784,0.0,90.7084,0.0,321.1645
 seasonal_naive,type1_attendances_unbooked,MIDLANDS,covid_target,6,6,8.1874,0.0,68.7471,0.0,233.1507
 seasonal_naive,type1_attendances_unbooked,MIDLANDS,covid_target,12,12,8.0097,0.0,66.837,0.0,225.0484
-seasonal_naive,type1_attendances_unbooked,MIDLANDS,normal,1,92,0.9026,0.8587,5.2097,0.9457,7.5188
-seasonal_naive,type1_attendances_unbooked,MIDLANDS,normal,3,88,0.8775,0.8636,5.1489,0.9545,7.8954
-seasonal_naive,type1_attendances_unbooked,MIDLANDS,normal,6,82,0.8679,0.8415,5.3548,0.939,8.2307
-seasonal_naive,type1_attendances_unbooked,MIDLANDS,normal,12,70,0.7919,0.8571,5.769,0.8857,8.5711
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,recent,1,44,0.4325,1.0,4.7397,1.0,7.3325
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,recent,3,44,0.4284,1.0,4.7332,1.0,7.3242
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,recent,6,44,0.4227,1.0,4.731,1.0,7.3229
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,recent,12,44,0.4168,1.0,4.7671,1.0,7.3823
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,recovery,1,11,2.0926,0.6364,6.8655,0.9091,8.289
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,recovery,3,9,1.8436,0.6667,4.5366,1.0,5.9605
+seasonal_naive,type1_attendances_unbooked,MIDLANDS,recovery,6,6,1.987,0.5,4.6411,1.0,5.804
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,before_covid,1,37,0.9649,0.7568,4.1731,0.9459,5.5178
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,before_covid,3,35,0.9035,0.8,3.9132,0.9714,5.1605
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,before_covid,6,32,0.884,0.7812,3.89,0.9688,4.9706
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,before_covid,12,26,0.8501,0.6538,3.741,0.9615,4.5917
 seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,covid_origin,1,13,4.422,0.2308,26.5191,0.4615,62.4906
 seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,covid_origin,3,13,3.8566,0.2308,21.0309,0.3846,39.0603
 seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,covid_origin,6,13,3.7918,0.2308,20.3676,0.4615,36.4893
@@ -55,10 +87,17 @@ seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,covid_target,
 seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,covid_target,3,3,11.5975,0.0,103.4672,0.0,373.7809
 seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,covid_target,6,6,8.7081,0.0,74.542,0.0,257.9793
 seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,covid_target,12,12,7.8447,0.0,65.9829,0.0,223.9827
-seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,normal,1,92,0.8375,0.8696,4.7789,0.9674,6.7842
-seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,normal,3,88,0.7473,0.8977,4.3412,0.9886,6.3092
-seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,normal,6,82,0.7036,0.8902,4.3585,0.9878,6.2656
-seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,normal,12,70,0.5609,0.8714,4.353,0.9857,6.2794
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,recent,1,44,0.4098,1.0,4.7035,1.0,7.254
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,recent,3,44,0.4048,1.0,4.6943,1.0,7.2409
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,recent,6,44,0.3978,1.0,4.6884,1.0,7.2336
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,recent,12,44,0.3899,1.0,4.7146,1.0,7.2767
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,recovery,1,11,2.1198,0.7273,7.1185,0.9091,9.165
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,recovery,3,9,1.8142,0.7778,4.28,1.0,6.2213
+seasonal_naive,type1_attendances_unbooked,NORTH EAST AND YORKSHIRE,recovery,6,6,1.9849,0.6667,4.4383,1.0,6.0744
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,before_covid,1,37,1.3583,0.6757,8.1708,0.8108,12.8546
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,before_covid,3,35,1.3093,0.7143,8.1113,0.8286,13.6377
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,before_covid,6,32,1.4338,0.6875,8.8567,0.7812,14.296
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,before_covid,12,26,1.7522,0.6154,11.1128,0.6538,19.8465
 seasonal_naive,type1_attendances_unbooked,NORTH WEST,covid_origin,1,13,4.5536,0.1538,27.3206,0.6154,65.5232
 seasonal_naive,type1_attendances_unbooked,NORTH WEST,covid_origin,3,13,4.0535,0.1538,22.5949,0.5385,43.633
 seasonal_naive,type1_attendances_unbooked,NORTH WEST,covid_origin,6,13,4.3016,0.0769,23.9121,0.4615,43.8539
@@ -67,10 +106,17 @@ seasonal_naive,type1_attendances_unbooked,NORTH WEST,covid_target,1,1,8.6244,0.0
 seasonal_naive,type1_attendances_unbooked,NORTH WEST,covid_target,3,3,11.8537,0.0,103.8226,0.0,368.2167
 seasonal_naive,type1_attendances_unbooked,NORTH WEST,covid_target,6,6,8.8843,0.0,73.9701,0.1667,251.9997
 seasonal_naive,type1_attendances_unbooked,NORTH WEST,covid_target,12,12,9.0649,0.0,75.2718,0.0833,252.8867
-seasonal_naive,type1_attendances_unbooked,NORTH WEST,normal,1,92,1.0664,0.7935,6.7522,0.913,10.1469
-seasonal_naive,type1_attendances_unbooked,NORTH WEST,normal,3,88,0.9734,0.8295,6.319,0.9318,9.7761
-seasonal_naive,type1_attendances_unbooked,NORTH WEST,normal,6,82,0.9757,0.8293,6.6015,0.9146,10.0082
-seasonal_naive,type1_attendances_unbooked,NORTH WEST,normal,12,70,0.923,0.8571,7.1699,0.8714,12.0676
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,recent,1,44,0.4491,1.0,4.7931,1.0,7.3933
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,recent,3,44,0.4442,1.0,4.7881,1.0,7.3869
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,recent,6,44,0.4375,1.0,4.789,1.0,7.39
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,recent,12,44,0.4331,1.0,4.84,1.0,7.4709
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,recovery,1,11,2.5542,0.3636,9.8172,0.9091,12.0536
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,recovery,3,9,2.2548,0.4444,6.8333,1.0,6.4396
+seasonal_naive,type1_attendances_unbooked,NORTH WEST,recovery,6,6,2.4793,0.3333,7.8646,1.0,6.3406
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,before_covid,1,37,0.9837,0.7297,4.6511,0.9459,6.463
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,before_covid,3,35,1.0193,0.7143,5.0532,0.9429,6.7764
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,before_covid,6,32,1.0534,0.6875,5.3717,0.9062,6.6107
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,before_covid,12,26,1.1967,0.6154,6.1837,0.8077,6.2218
 seasonal_naive,type1_attendances_unbooked,SOUTH EAST,covid_origin,1,13,3.9351,0.2308,24.0866,0.3846,54.3165
 seasonal_naive,type1_attendances_unbooked,SOUTH EAST,covid_origin,3,13,3.403,0.2308,18.8792,0.4615,32.992
 seasonal_naive,type1_attendances_unbooked,SOUTH EAST,covid_origin,6,13,3.2695,0.3077,18.071,0.4615,31.7355
@@ -79,10 +125,17 @@ seasonal_naive,type1_attendances_unbooked,SOUTH EAST,covid_target,1,1,7.058,0.0,
 seasonal_naive,type1_attendances_unbooked,SOUTH EAST,covid_target,3,3,9.2882,0.0,80.2786,0.0,280.8885
 seasonal_naive,type1_attendances_unbooked,SOUTH EAST,covid_target,6,6,7.0066,0.0,57.2553,0.1667,190.369
 seasonal_naive,type1_attendances_unbooked,SOUTH EAST,covid_target,12,12,7.113,0.0,58.1593,0.0833,192.0613
-seasonal_naive,type1_attendances_unbooked,SOUTH EAST,normal,1,92,0.8588,0.8261,4.9973,0.9783,6.7431
-seasonal_naive,type1_attendances_unbooked,SOUTH EAST,normal,3,88,0.825,0.8409,5.0041,0.9773,6.9024
-seasonal_naive,type1_attendances_unbooked,SOUTH EAST,normal,6,82,0.8175,0.8415,5.156,0.9634,6.8562
-seasonal_naive,type1_attendances_unbooked,SOUTH EAST,normal,12,70,0.7292,0.8429,5.256,0.9286,6.8682
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,recent,1,44,0.4649,0.9773,4.6835,1.0,7.2041
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,recent,3,44,0.4623,0.9773,4.6724,1.0,7.1978
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,recent,6,44,0.4559,1.0,4.6652,1.0,7.1974
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,recent,12,44,0.453,0.9773,4.7079,1.0,7.2501
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,recovery,1,11,2.0142,0.5455,7.417,1.0,5.8418
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,recovery,3,9,1.843,0.6667,6.4345,1.0,5.9484
+seasonal_naive,type1_attendances_unbooked,SOUTH EAST,recovery,6,6,2.2111,0.5,7.6055,1.0,5.6629
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,before_covid,1,37,1.0578,0.8108,4.0357,0.9189,5.2317
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,before_covid,3,35,1.0719,0.8,4.2934,0.9143,5.824
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,before_covid,6,32,1.1059,0.8125,4.4034,0.875,5.9687
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,before_covid,12,26,1.2575,0.7308,4.9548,0.8462,7.0742
 seasonal_naive,type1_attendances_unbooked,SOUTH WEST,covid_origin,1,13,4.2973,0.2308,26.095,0.3846,61.9638
 seasonal_naive,type1_attendances_unbooked,SOUTH WEST,covid_origin,3,13,3.6402,0.2308,19.7156,0.3846,35.3123
 seasonal_naive,type1_attendances_unbooked,SOUTH WEST,covid_origin,6,13,3.4544,0.3077,18.7457,0.3846,32.9718
@@ -91,10 +144,17 @@ seasonal_naive,type1_attendances_unbooked,SOUTH WEST,covid_target,1,1,8.6927,0.0
 seasonal_naive,type1_attendances_unbooked,SOUTH WEST,covid_target,3,3,11.2599,0.0,100.4874,0.0,363.1623
 seasonal_naive,type1_attendances_unbooked,SOUTH WEST,covid_target,6,6,8.3584,0.0,71.3986,0.0,246.5766
 seasonal_naive,type1_attendances_unbooked,SOUTH WEST,covid_target,12,12,7.6637,0.0,64.7152,0.0,220.6928
-seasonal_naive,type1_attendances_unbooked,SOUTH WEST,normal,1,92,0.9073,0.8804,4.7111,0.9674,6.3071
-seasonal_naive,type1_attendances_unbooked,SOUTH WEST,normal,3,88,0.8624,0.8977,4.6362,0.9659,6.5876
-seasonal_naive,type1_attendances_unbooked,SOUTH WEST,normal,6,82,0.8499,0.9024,4.7059,0.9512,6.6692
-seasonal_naive,type1_attendances_unbooked,SOUTH WEST,normal,12,70,0.7725,0.9,4.8384,0.9429,7.2581
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,recent,1,44,0.5043,1.0,4.7319,1.0,7.303
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,recent,3,44,0.5001,1.0,4.73,1.0,7.3013
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,recent,6,44,0.4934,1.0,4.7323,1.0,7.3064
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,recent,12,44,0.4859,1.0,4.7697,1.0,7.3668
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,recovery,1,11,2.013,0.6364,6.8997,1.0,5.9408
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,recovery,3,9,1.8187,0.7778,5.5103,1.0,6.0686
+seasonal_naive,type1_attendances_unbooked,SOUTH WEST,recovery,6,6,2.0986,0.6667,6.125,1.0,5.7331
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,before_covid,1,35,1.6106,0.4286,5.2811,0.9714,5.1333
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,before_covid,3,33,1.7113,0.3939,6.1239,0.8788,5.7122
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,before_covid,6,30,1.7913,0.3333,6.7393,0.8667,7.2763
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,before_covid,12,26,2.01,0.3462,8.1403,0.7692,8.1945
 seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,covid_origin,1,13,2.6413,0.3846,14.7046,0.6154,32.7857
 seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,covid_origin,3,13,2.3755,0.3077,12.0633,0.6923,20.4138
 seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,covid_origin,6,13,2.2258,0.3846,12.2432,0.6923,22.4737
@@ -103,10 +163,17 @@ seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,covid_target,1,1,4.553
 seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,covid_target,3,3,5.5697,0.0,44.0194,0.0,138.9582
 seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,covid_target,6,6,3.7053,0.1667,25.8189,0.3333,73.1364
 seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,covid_target,12,12,3.3377,0.1667,22.2403,0.3333,58.9979
-seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,normal,1,90,1.2092,0.7222,4.566,0.9778,5.8633
-seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,normal,3,86,1.2032,0.7326,4.6665,0.9535,5.6977
-seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,normal,6,80,1.2451,0.7125,4.8781,0.95,6.2926
-seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,normal,12,70,1.3601,0.7286,5.4042,0.9143,6.6818
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,recent,1,44,0.9809,0.9318,3.7483,1.0,5.6668
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,recent,3,44,0.987,0.9318,3.7721,1.0,5.6906
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,recent,6,44,0.9891,0.9318,3.7834,1.0,5.7255
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,recent,12,44,0.9761,0.9545,3.7875,1.0,5.788
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,recovery,1,11,0.8456,0.8182,5.5615,0.9091,8.9721
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,recovery,3,9,0.3965,1.0,3.6954,1.0,5.6795
+seasonal_naive,type1_emergency_admissions,EAST OF ENGLAND,recovery,6,6,0.3912,1.0,3.5997,1.0,5.5326
+seasonal_naive,type1_emergency_admissions,ENGLAND,before_covid,1,35,1.179,0.6,3.8397,1.0,4.2455
+seasonal_naive,type1_emergency_admissions,ENGLAND,before_covid,3,33,1.2738,0.5152,4.3287,0.9394,4.6455
+seasonal_naive,type1_emergency_admissions,ENGLAND,before_covid,6,30,1.3819,0.4333,5.2362,0.9333,5.2149
+seasonal_naive,type1_emergency_admissions,ENGLAND,before_covid,12,26,1.5369,0.3846,6.5808,0.8462,5.4945
 seasonal_naive,type1_emergency_admissions,ENGLAND,covid_origin,1,13,2.953,0.3077,15.9718,0.7692,36.9939
 seasonal_naive,type1_emergency_admissions,ENGLAND,covid_origin,3,13,2.5824,0.3077,12.3931,0.7692,21.431
 seasonal_naive,type1_emergency_admissions,ENGLAND,covid_origin,6,13,2.4152,0.3077,11.5639,0.8462,20.3301
@@ -115,10 +182,17 @@ seasonal_naive,type1_emergency_admissions,ENGLAND,covid_target,1,1,5.5408,0.0,43
 seasonal_naive,type1_emergency_admissions,ENGLAND,covid_target,3,3,6.7224,0.0,55.6731,0.0,185.874
 seasonal_naive,type1_emergency_admissions,ENGLAND,covid_target,6,6,4.6318,0.0,34.906,0.1667,106.0201
 seasonal_naive,type1_emergency_admissions,ENGLAND,covid_target,12,12,3.766,0.0,26.2815,0.1667,72.578
-seasonal_naive,type1_emergency_admissions,ENGLAND,normal,1,90,0.9017,0.8222,4.0466,0.9889,5.543
-seasonal_naive,type1_emergency_admissions,ENGLAND,normal,3,86,0.8851,0.814,4.0058,0.9767,5.3851
-seasonal_naive,type1_emergency_admissions,ENGLAND,normal,6,80,0.9107,0.7875,4.3482,0.975,5.6194
-seasonal_naive,type1_emergency_admissions,ENGLAND,normal,12,70,0.9612,0.7714,4.8739,0.9429,5.7742
+seasonal_naive,type1_emergency_admissions,ENGLAND,recent,1,44,0.6426,1.0,3.8328,1.0,5.8871
+seasonal_naive,type1_emergency_admissions,ENGLAND,recent,3,44,0.6406,1.0,3.8356,1.0,5.8918
+seasonal_naive,type1_emergency_admissions,ENGLAND,recent,6,44,0.6347,1.0,3.8418,1.0,5.902
+seasonal_naive,type1_emergency_admissions,ENGLAND,recent,12,44,0.621,1.0,3.8653,1.0,5.9394
+seasonal_naive,type1_emergency_admissions,ENGLAND,recovery,1,11,1.0557,0.8182,5.56,0.9091,8.2945
+seasonal_naive,type1_emergency_admissions,ENGLAND,recovery,3,9,0.655,1.0,3.6546,1.0,5.6197
+seasonal_naive,type1_emergency_admissions,ENGLAND,recovery,6,6,0.5783,1.0,3.6219,1.0,5.5696
+seasonal_naive,type1_emergency_admissions,LONDON,before_covid,1,37,1.4896,0.4054,5.6389,0.9189,6.3086
+seasonal_naive,type1_emergency_admissions,LONDON,before_covid,3,35,1.5894,0.3714,6.6009,0.8857,7.737
+seasonal_naive,type1_emergency_admissions,LONDON,before_covid,6,32,1.7248,0.3438,7.9628,0.7188,9.1803
+seasonal_naive,type1_emergency_admissions,LONDON,before_covid,12,26,2.1573,0.3462,12.4162,0.5,24.8926
 seasonal_naive,type1_emergency_admissions,LONDON,covid_origin,1,13,3.5231,0.3077,19.0835,0.6923,44.7296
 seasonal_naive,type1_emergency_admissions,LONDON,covid_origin,3,13,2.8703,0.2308,12.7637,0.6923,22.8357
 seasonal_naive,type1_emergency_admissions,LONDON,covid_origin,6,13,2.2955,0.3846,10.3216,0.7692,14.415
@@ -127,10 +201,17 @@ seasonal_naive,type1_emergency_admissions,LONDON,covid_target,1,1,7.812,0.0,65.7
 seasonal_naive,type1_emergency_admissions,LONDON,covid_target,3,3,9.5025,0.0,82.9154,0.0,293.0621
 seasonal_naive,type1_emergency_admissions,LONDON,covid_target,6,6,7.4261,0.0,62.3148,0.0,211.1801
 seasonal_naive,type1_emergency_admissions,LONDON,covid_target,12,12,5.6853,0.0,45.2114,0.0,143.7586
-seasonal_naive,type1_emergency_admissions,LONDON,normal,1,92,0.9785,0.75,4.6484,0.9565,6.0576
-seasonal_naive,type1_emergency_admissions,LONDON,normal,3,88,0.975,0.75,4.9059,0.9545,6.5917
-seasonal_naive,type1_emergency_admissions,LONDON,normal,6,82,1.0194,0.7439,5.4153,0.8902,7.1394
-seasonal_naive,type1_emergency_admissions,LONDON,normal,12,70,1.167,0.7571,6.9945,0.8143,12.9188
+seasonal_naive,type1_emergency_admissions,LONDON,recent,1,44,0.613,1.0,3.793,1.0,5.8428
+seasonal_naive,type1_emergency_admissions,LONDON,recent,3,44,0.6114,1.0,3.7932,1.0,5.8438
+seasonal_naive,type1_emergency_admissions,LONDON,recent,6,44,0.6041,1.0,3.7933,1.0,5.845
+seasonal_naive,type1_emergency_admissions,LONDON,recent,12,44,0.5818,1.0,3.7907,1.0,5.8434
+seasonal_naive,type1_emergency_admissions,LONDON,recovery,1,11,0.7206,0.9091,4.7386,0.9091,6.0731
+seasonal_naive,type1_emergency_admissions,LONDON,recovery,3,9,0.3631,1.0,3.7541,1.0,5.794
+seasonal_naive,type1_emergency_admissions,LONDON,recovery,6,6,0.3029,1.0,3.7232,1.0,5.7471
+seasonal_naive,type1_emergency_admissions,MIDLANDS,before_covid,1,37,1.2744,0.5676,5.2111,0.9459,4.9748
+seasonal_naive,type1_emergency_admissions,MIDLANDS,before_covid,3,35,1.3714,0.5429,5.9039,0.8286,5.84
+seasonal_naive,type1_emergency_admissions,MIDLANDS,before_covid,6,32,1.5575,0.5312,7.2083,0.7812,7.7268
+seasonal_naive,type1_emergency_admissions,MIDLANDS,before_covid,12,26,1.8798,0.4231,9.7265,0.6154,14.3256
 seasonal_naive,type1_emergency_admissions,MIDLANDS,covid_origin,1,13,2.8272,0.3846,15.002,0.6923,35.2347
 seasonal_naive,type1_emergency_admissions,MIDLANDS,covid_origin,3,13,2.4823,0.3846,11.7153,0.6923,21.3315
 seasonal_naive,type1_emergency_admissions,MIDLANDS,covid_origin,6,13,2.3402,0.3846,10.1459,0.7692,18.3309
@@ -139,10 +220,17 @@ seasonal_naive,type1_emergency_admissions,MIDLANDS,covid_target,1,1,4.2775,0.0,2
 seasonal_naive,type1_emergency_admissions,MIDLANDS,covid_target,3,3,6.0445,0.0,47.8762,0.0,151.7099
 seasonal_naive,type1_emergency_admissions,MIDLANDS,covid_target,6,6,4.4094,0.0,31.774,0.1667,89.3814
 seasonal_naive,type1_emergency_admissions,MIDLANDS,covid_target,12,12,3.4634,0.0,22.456,0.1667,54.6503
-seasonal_naive,type1_emergency_admissions,MIDLANDS,normal,1,92,0.9801,0.8043,4.654,0.9674,5.8511
-seasonal_naive,type1_emergency_admissions,MIDLANDS,normal,3,88,0.9674,0.8182,4.6785,0.9318,5.9071
-seasonal_naive,type1_emergency_admissions,MIDLANDS,normal,6,82,1.0111,0.8171,5.187,0.9146,6.6672
-seasonal_naive,type1_emergency_admissions,MIDLANDS,normal,12,70,1.0808,0.7857,6.104,0.8571,9.1538
+seasonal_naive,type1_emergency_admissions,MIDLANDS,recent,1,44,0.6332,1.0,3.9308,1.0,6.0443
+seasonal_naive,type1_emergency_admissions,MIDLANDS,recent,3,44,0.6294,1.0,3.9335,1.0,6.049
+seasonal_naive,type1_emergency_admissions,MIDLANDS,recent,6,44,0.6221,1.0,3.939,1.0,6.0583
+seasonal_naive,type1_emergency_admissions,MIDLANDS,recent,12,44,0.6087,1.0,3.9634,1.0,6.0977
+seasonal_naive,type1_emergency_admissions,MIDLANDS,recovery,1,11,1.3772,0.8182,5.673,0.9091,8.0261
+seasonal_naive,type1_emergency_admissions,MIDLANDS,recovery,3,9,1.0489,1.0,3.5547,1.0,5.4739
+seasonal_naive,type1_emergency_admissions,MIDLANDS,recovery,6,6,0.9493,1.0,3.5591,1.0,5.4805
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,before_covid,1,37,0.9158,0.8919,3.0888,1.0,4.3827
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,before_covid,3,35,0.9549,0.8857,3.0936,1.0,4.4021
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,before_covid,6,32,0.9537,0.9062,3.1256,1.0,4.4373
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,before_covid,12,26,0.9429,0.8846,3.1937,1.0,4.5042
 seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,covid_origin,1,13,3.2116,0.3846,18.5833,0.6923,45.4958
 seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,covid_origin,3,13,2.838,0.3077,14.9935,0.6154,27.6528
 seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,covid_origin,6,13,2.9048,0.3846,15.0208,0.6154,28.5812
@@ -151,10 +239,17 @@ seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,covid_target,
 seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,covid_target,3,3,7.5185,0.0,63.7026,0.0,218.0649
 seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,covid_target,6,6,5.0836,0.1667,39.5628,0.1667,126.4421
 seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,covid_target,12,12,4.1936,0.1667,30.6927,0.1667,90.6398
-seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,normal,1,92,0.8147,0.9239,4.1409,0.9891,6.2921
-seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,normal,3,88,0.7688,0.9318,3.8283,1.0,5.6953
-seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,normal,6,82,0.7401,0.9512,3.8568,1.0,5.7476
-seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,normal,12,70,0.637,0.9571,3.9322,1.0,5.8914
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,recent,1,44,0.477,1.0,4.3443,1.0,6.6713
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,recent,3,44,0.4745,1.0,4.3401,1.0,6.6653
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,recent,6,44,0.4694,1.0,4.3401,1.0,6.6662
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,recent,12,44,0.4563,1.0,4.3685,1.0,6.7111
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,recovery,1,11,1.8249,0.7273,6.8655,0.9091,11.1975
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,recovery,3,9,1.4839,0.7778,4.1834,1.0,5.9825
+seasonal_naive,type1_emergency_admissions,NORTH EAST AND YORKSHIRE,recovery,6,6,1.5853,0.8333,4.2113,1.0,5.9992
+seasonal_naive,type1_emergency_admissions,NORTH WEST,before_covid,1,37,1.3623,0.5946,5.8846,0.8649,8.2748
+seasonal_naive,type1_emergency_admissions,NORTH WEST,before_covid,3,35,1.5258,0.5714,7.398,0.8286,13.0133
+seasonal_naive,type1_emergency_admissions,NORTH WEST,before_covid,6,32,1.7633,0.5312,9.5671,0.6875,19.5424
+seasonal_naive,type1_emergency_admissions,NORTH WEST,before_covid,12,26,1.9294,0.5,11.2574,0.6538,25.9366
 seasonal_naive,type1_emergency_admissions,NORTH WEST,covid_origin,1,13,2.424,0.3846,12.2588,0.6923,24.1093
 seasonal_naive,type1_emergency_admissions,NORTH WEST,covid_origin,3,13,2.2374,0.3077,10.1039,0.7692,16.2038
 seasonal_naive,type1_emergency_admissions,NORTH WEST,covid_origin,6,13,2.1603,0.3846,10.6912,0.6923,17.4397
@@ -163,10 +258,17 @@ seasonal_naive,type1_emergency_admissions,NORTH WEST,covid_target,1,1,4.77,0.0,3
 seasonal_naive,type1_emergency_admissions,NORTH WEST,covid_target,3,3,4.6661,0.0,34.0607,0.0,96.3261
 seasonal_naive,type1_emergency_admissions,NORTH WEST,covid_target,6,6,3.0637,0.1667,18.9438,0.5,48.1396
 seasonal_naive,type1_emergency_admissions,NORTH WEST,covid_target,12,12,2.8073,0.0833,16.0446,0.4167,34.8336
-seasonal_naive,type1_emergency_admissions,NORTH WEST,normal,1,92,0.8929,0.8152,4.576,0.9348,6.5903
-seasonal_naive,type1_emergency_admissions,NORTH WEST,normal,3,88,0.9122,0.8295,5.0353,0.9318,8.3881
-seasonal_naive,type1_emergency_admissions,NORTH WEST,normal,6,82,0.9924,0.8171,5.8469,0.878,10.8702
-seasonal_naive,type1_emergency_admissions,NORTH WEST,normal,12,70,1.0065,0.8143,6.3678,0.8714,12.9899
+seasonal_naive,type1_emergency_admissions,NORTH WEST,recent,1,44,0.4821,1.0,3.5071,1.0,5.3819
+seasonal_naive,type1_emergency_admissions,NORTH WEST,recent,3,44,0.4789,1.0,3.5004,1.0,5.3719
+seasonal_naive,type1_emergency_admissions,NORTH WEST,recent,6,44,0.4722,1.0,3.4897,1.0,5.356
+seasonal_naive,type1_emergency_admissions,NORTH WEST,recent,12,44,0.4611,1.0,3.4784,1.0,5.3396
+seasonal_naive,type1_emergency_admissions,NORTH WEST,recovery,1,11,0.9573,0.8182,4.4496,0.9091,5.7577
+seasonal_naive,type1_emergency_admissions,NORTH WEST,recovery,3,9,0.6443,1.0,3.3514,1.0,5.1472
+seasonal_naive,type1_emergency_admissions,NORTH WEST,recovery,6,6,0.6957,1.0,3.2918,1.0,5.0558
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,before_covid,1,37,0.8878,0.8919,3.097,1.0,4.4951
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,before_covid,3,35,0.9258,0.8857,3.1697,1.0,4.526
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,before_covid,6,32,0.9405,0.875,3.1534,1.0,4.5707
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,before_covid,12,26,0.9637,0.9615,3.0976,1.0,4.6471
 seasonal_naive,type1_emergency_admissions,SOUTH EAST,covid_origin,1,13,2.4801,0.4615,14.5582,0.6923,33.462
 seasonal_naive,type1_emergency_admissions,SOUTH EAST,covid_origin,3,13,2.2921,0.4615,12.7186,0.6923,23.4801
 seasonal_naive,type1_emergency_admissions,SOUTH EAST,covid_origin,6,13,2.3212,0.4615,12.6117,0.6923,25.443
@@ -175,10 +277,17 @@ seasonal_naive,type1_emergency_admissions,SOUTH EAST,covid_target,1,1,4.8237,0.0
 seasonal_naive,type1_emergency_admissions,SOUTH EAST,covid_target,3,3,5.536,0.0,43.5297,0.0,136.5677
 seasonal_naive,type1_emergency_admissions,SOUTH EAST,covid_target,6,6,3.5995,0.1667,25.8075,0.3333,74.0114
 seasonal_naive,type1_emergency_admissions,SOUTH EAST,covid_target,12,12,2.8026,0.25,18.1114,0.5,45.3627
-seasonal_naive,type1_emergency_admissions,SOUTH EAST,normal,1,92,0.8814,0.9348,3.8527,0.9891,5.8189
-seasonal_naive,type1_emergency_admissions,SOUTH EAST,normal,3,88,0.8462,0.9545,3.6137,1.0,5.4157
-seasonal_naive,type1_emergency_admissions,SOUTH EAST,normal,6,82,0.8412,0.9512,3.625,1.0,5.4632
-seasonal_naive,type1_emergency_admissions,SOUTH EAST,normal,12,70,0.8473,0.9857,3.6604,1.0,5.5833
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,recent,1,44,0.7886,1.0,3.9271,1.0,6.0332
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,recent,3,44,0.7902,1.0,3.9359,1.0,6.0471
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,recent,6,44,0.789,1.0,3.9517,1.0,6.072
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,recent,12,44,0.7786,1.0,3.993,1.0,6.1366
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,recovery,1,11,1.2306,0.8182,6.0971,0.9091,9.4147
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,recovery,3,9,0.8103,1.0,3.7649,1.0,5.7892
+seasonal_naive,type1_emergency_admissions,SOUTH EAST,recovery,6,6,0.6948,1.0,3.7448,1.0,5.7585
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,before_covid,1,37,1.1944,0.6216,4.4978,0.9189,5.5084
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,before_covid,3,35,1.2372,0.6286,4.8572,0.8857,6.3132
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,before_covid,6,32,1.3468,0.5938,5.5949,0.875,7.6474
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,before_covid,12,26,1.5051,0.5,6.9698,0.7308,9.7357
 seasonal_naive,type1_emergency_admissions,SOUTH WEST,covid_origin,1,13,2.8984,0.3077,16.6621,0.5385,36.6066
 seasonal_naive,type1_emergency_admissions,SOUTH WEST,covid_origin,3,13,2.5191,0.3077,12.956,0.5385,20.7073
 seasonal_naive,type1_emergency_admissions,SOUTH WEST,covid_origin,6,13,2.4072,0.3846,12.9991,0.6154,22.6066
@@ -187,7 +296,10 @@ seasonal_naive,type1_emergency_admissions,SOUTH WEST,covid_target,1,1,5.9885,0.0
 seasonal_naive,type1_emergency_admissions,SOUTH WEST,covid_target,3,3,6.8401,0.0,56.5641,0.0,188.4474
 seasonal_naive,type1_emergency_admissions,SOUTH WEST,covid_target,6,6,4.3457,0.1667,32.4942,0.3333,98.7309
 seasonal_naive,type1_emergency_admissions,SOUTH WEST,covid_target,12,12,3.6086,0.1667,25.4032,0.3333,71.0403
-seasonal_naive,type1_emergency_admissions,SOUTH WEST,normal,1,92,1.047,0.7609,4.3454,0.9565,5.8065
-seasonal_naive,type1_emergency_admissions,SOUTH WEST,normal,3,88,1.0266,0.7841,4.3327,0.9545,5.9329
-seasonal_naive,type1_emergency_admissions,SOUTH WEST,normal,6,82,1.0818,0.7683,4.6204,0.9512,6.4515
-seasonal_naive,type1_emergency_admissions,SOUTH WEST,normal,12,70,1.1652,0.7286,5.1058,0.9,7.2297
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,recent,1,44,0.9551,0.8636,3.972,1.0,5.6184
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,recent,3,44,0.9644,0.8636,4.0211,1.0,5.6448
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,recent,6,44,0.969,0.8636,4.0336,1.0,5.6811
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,recent,12,44,0.9643,0.8636,4.0044,1.0,5.7488
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,recovery,1,11,0.9191,0.8182,5.3267,0.9091,7.5613
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,recovery,3,9,0.5119,1.0,3.8165,1.0,5.8619
+seasonal_naive,type1_emergency_admissions,SOUTH WEST,recovery,6,6,0.4949,1.0,3.7259,1.0,5.723

@@ -65,17 +65,29 @@ def origins(first: str, last_month: pd.Period) -> pd.PeriodIndex:
 def phase(origin: pd.Period, period: pd.Period, covid: tuple[str, str]) -> str:
     """Say how COVID affects a forecast, so that it can be scored separately.
 
+    Args:
+        origin: last month the model may see.
+        period: month being forecast.
+        covid: first and last month of the COVID period.
+
     Returns:
-        ``"covid_origin"`` if the forecast was made during the COVID period,
-        ``"covid_target"`` if it was made before but is for a COVID month, and
-        ``"normal"`` otherwise.
+        One of five groups:
+
+        - ``"covid_origin"``: made during the COVID period.
+        - ``"covid_target"``: made before it, for a month inside it.
+        - ``"before_covid"``: for a month before it.
+        - ``"recovery"``: for the 12 months after it, when the same month last
+          year was a COVID month.
+        - ``"recent"``: for any later month. This is the main result.
     """
     start, end = (pd.Period(month, "M") for month in covid)
     if start <= origin <= end:
         return "covid_origin"
-    if start <= period <= end:
+    if period < start:
+        return "before_covid"
+    if period <= end:
         return "covid_target"
-    return "normal"
+    return "recovery" if period <= end + 12 else "recent"
 
 
 def check_forecasts(forecasts: pd.DataFrame, regions: Iterable[str], horizon: int):

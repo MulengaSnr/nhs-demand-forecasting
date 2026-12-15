@@ -3,7 +3,7 @@
 Writes to ``reports/``:
 
 - ``backtest_scores.csv``: scores by model, target, COVID phase and horizon,
-  across all geographies. The ``normal`` phase is the main result.
+  across all geographies. The ``recent`` phase is the main result.
 - ``backtest_by_region.csv``: the same for each geography.
 
 Every individual forecast goes to ``data/processed/backtest_forecasts.csv``,
@@ -28,6 +28,7 @@ from nhs_forecast.models.baselines import seasonal_naive
 
 MODELS: dict[str, Forecaster] = {"seasonal_naive": seasonal_naive}
 GROUPS = ["model", "target", "phase", "horizon"]
+SHOWN = ["before_covid", "recovery", "recent"]
 
 
 def backtest_models(
@@ -76,8 +77,8 @@ def main() -> None:
     scores.round(4).to_csv(reports / "backtest_scores.csv", index=False)
     by_region.round(4).to_csv(reports / "backtest_by_region.csv", index=False)
 
-    main_result = scores[scores["phase"] == "normal"].drop(columns="phase")
-    print(main_result.round(2).to_string(index=False))
+    shown = scores[scores["phase"].isin(SHOWN)]
+    print(shown.round(2).to_string(index=False))
     print(f"Saved scores for {len(forecasts)} forecasts to {reports}")
 
 

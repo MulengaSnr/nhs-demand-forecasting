@@ -142,11 +142,15 @@ def test_bad_forecasts_are_refused(damage, message):
 @pytest.mark.parametrize(
     ("origin", "period", "expected"),
     [
-        ("2019-06", "2020-02", "normal"),
+        ("2019-06", "2020-02", "before_covid"),
         ("2020-02", "2020-03", "covid_target"),
         ("2020-03", "2020-04", "covid_origin"),
         ("2021-03", "2022-01", "covid_origin"),
-        ("2021-04", "2021-05", "normal"),
+        ("2021-04", "2021-05", "recovery"),
+        ("2021-04", "2022-03", "recovery"),
+        ("2022-02", "2022-03", "recovery"),
+        ("2021-04", "2022-04", "recent"),
+        ("2024-01", "2024-02", "recent"),
     ],
 )
 def test_phase(origin, period, expected):
