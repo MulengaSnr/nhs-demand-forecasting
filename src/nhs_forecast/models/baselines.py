@@ -1,13 +1,13 @@
-"""Baseline forecasts (step 4, for Enock to write).
-
-Replace ``raise NotImplementedError`` until the tests pass::
-
-    uv run pytest tests/test_baselines.py --no-cov
-"""
+"""Baseline forecasts that every other model has to beat."""
 
 from __future__ import annotations
 
+from statistics import NormalDist
+
+import numpy as np
 import pandas as pd
+
+from nhs_forecast.evaluation.backtest import FORECAST_COLUMNS, LEVELS
 
 
 def seasonal_naive(
@@ -34,9 +34,6 @@ def seasonal_naive(
     so growth it failed to predict counts as error. The same ``s`` serves
     horizons 1 to 12, since each looks back exactly one season.
 
-    Useful pieces: ``history.index.days_in_month``, ``DataFrame.shift``,
-    ``pd.period_range`` and ``statistics.NormalDist().inv_cdf``.
-
     Args:
         history: monthly counts, months as rows and regions as columns. Do not
             change it in place.
@@ -52,4 +49,25 @@ def seasonal_naive(
             no more than ``season`` months, so there is no past miss to learn
             from.
     """
-    raise NotImplementedError("TODO (Enock): seasonal_naive")
+    if not 1 <= horizon <= season:
+        raise ValueError(f"horizon must be from 1 to {season}, got {horizon}")
+    if len(history) <= season:
+        raise ValueError(f"need more than {season} months, got {len(history)}")
+
+    per_day = history.div(history.index.days_in_month, axis=0)
+    log_rate = np.log(per_day)
+    misses = (log_rate - log_rate.shift(season)).iloc[season:]
+    spread = np.sqrt((misses**2).mean())
+
+    frames = []
+    for h in range(1, horizon + 1):
+        month = history.index[-1] + h
+        point = per_day.loc[month - season] * month.days_in_month
+        frame = pd.DataFrame({"horizon": h, "point": point})
+        for level in LEVELS:
+            z = NormalDist().inv_cdf(0.5 + level / 200)
+            frame[f"lower_{level}"] = point * np.exp(-z * spread)
+            frame[f"upper_{level}"] = point * np.exp(z * spread)
+        frames.append(frame)
+    forecasts = pd.concat(frames).rename_axis("region").reset_index()
+    return forecasts[FORECAST_COLUMNS]
