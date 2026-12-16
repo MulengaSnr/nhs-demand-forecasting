@@ -3,9 +3,10 @@
 import numpy as np
 import pandas as pd
 import pytest
+from statsmodels.tsa.statespace.sarimax import SARIMAX
 
 from nhs_forecast.evaluation.backtest import run_backtest
-from nhs_forecast.models.sarima import sarima
+from nhs_forecast.models.sarima import fit_model, sarima
 
 COVID = ("2020-03", "2021-03")
 PHASES = [("2020-03", "2020-06"), ("2020-07", "2020-10"), ("2020-11", "2021-03")]
@@ -126,6 +127,16 @@ def test_phases_do_nothing_before_they_start():
     np.testing.assert_allclose(
         values(sarima(history, 6, phases=PHASES)), values(sarima(history, 6))
     )
+
+
+# --- the fit ---
+def test_a_search_that_stops_early_is_continued():
+    series = np.log(make_history()["A"])
+    model = SARIMAX(series, order=(0, 1, 1), seasonal_order=(0, 1, 1, 12))
+    full = model.fit(disp=False, maxiter=500)
+    early = model.fit(disp=False, maxiter=1)
+    assert early.llf < full.llf - 0.1
+    assert fit_model(model, maxiter=1).llf > full.llf - 0.01
 
 
 # --- in general ---

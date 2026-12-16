@@ -7,8 +7,8 @@ from collections.abc import Sequence
 
 import numpy as np
 import pandas as pd
-from statsmodels.tools.sm_exceptions import EstimationWarning
-from statsmodels.tsa.statespace.sarimax import SARIMAX
+from statsmodels.tools.sm_exceptions import ConvergenceWarning, EstimationWarning
+from statsmodels.tsa.statespace.sarimax import SARIMAX, SARIMAXResults
 
 from nhs_forecast.evaluation.backtest import FORECAST_COLUMNS, LEVELS
 
@@ -31,6 +31,28 @@ def phase_dummies(
     return pd.DataFrame(columns, index=months) if columns else None
 
 
+def fit_model(model: SARIMAX, maxiter: int = 200) -> SARIMAXResults:
+    """Fit by maximum likelihood, searching again if the first search stops early.
+
+    The usual search stops early in about 1 fit in 10, which can move a forecast
+    by several percent. A slower search (Nelder-Mead) then continues from where
+    it stopped, and whichever fit has the higher likelihood is kept.
+    """
+    with warnings.catch_warnings():
+        # Harmless: the search starts from zeros when its first guess fails.
+        warnings.simplefilter("ignore", EstimationWarning)
+        # Handled below.
+        warnings.simplefilter("ignore", ConvergenceWarning)
+        first = model.fit(disp=False, maxiter=maxiter)
+        if first.mle_retvals["converged"]:
+            return first
+        second = model.fit(
+            start_params=first.params, method="nm", maxiter=4000, disp=False
+        )
+        third = model.fit(start_params=second.params, disp=False, maxiter=500)
+    return max(first, second, third, key=lambda fitted: fitted.llf)
+
+
 def sarima(
     history: pd.DataFrame,
     horizon: int,
@@ -48,9 +70,6 @@ def sarima(
     There is no trend term, because growth before COVID has not resumed
     (``notebooks/01_eda.ipynb``, section 8). Because of the logs, the point
     forecast is the median.
-
-    A few fits stop before they fully converge. Their forecasts are still used,
-    and ``statsmodels`` warns about them.
 
     Args:
         history: monthly counts, months as rows and regions as columns. Do not
@@ -88,10 +107,7 @@ def sarima(
         model = SARIMAX(
             series[region], exog=dummies, order=order, seasonal_order=(0, 1, 1, 12)
         )
-        with warnings.catch_warnings():
-            # Harmless: the search starts from zeros when its first guess fails.
-            warnings.simplefilter("ignore", EstimationWarning)
-            fitted = model.fit(disp=False, maxiter=200)
+        fitted = fit_model(model)
         forecast = fitted.get_forecast(horizon, exog=future)
         frame = pd.DataFrame({"region": region, "horizon": range(1, horizon + 1)})
         frame["point"] = np.exp(forecast.predicted_mean.to_numpy()) * days
