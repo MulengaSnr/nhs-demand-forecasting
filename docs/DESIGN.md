@@ -93,6 +93,8 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 
 **ETS** (agreed 16 December 2026, before the model was scored): level and seasonal effects, without a trend, on counts per day. Four versions are compared: with and without logs, and training on everything or dropping the COVID months. **Dropping means treating those months as missing**, using the state-space form of ETS in `statsmodels`, so their values have no effect. Filling them with estimates was rejected because the model would treat invented months as real, and training only on later data because early recent origins would have only a few months. ETS cannot take the COVID dummies (option b in section 4), so those are tested with SARIMA.
 
+**SARIMA** (agreed 16 December 2026, before the model was scored): logs of counts per day, with a 12-month season. Six versions are compared on each target: the orders (1,0,0)(0,1,1) and (0,1,1)(0,1,1) from the notebook, each with the three COVID options in section 4: train on everything, add the dummies, or treat the COVID months as missing. In forecasts made during COVID, the dummies are 0 for every future month, because using the real phase dates would let the model see the future. This affects only the forecasts made during COVID, which are scored separately.
+
 The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
 
 ## 6. Deliverables
