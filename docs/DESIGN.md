@@ -95,6 +95,13 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 
 **SARIMA** (agreed 16 December 2026, before the model was scored): logs of counts per day, with a 12-month season. Six versions are compared on each target: the orders (1,0,0)(0,1,1) and (0,1,1)(0,1,1) from the notebook, each with the three COVID options in section 4: train on everything, add the dummies, or treat the COVID months as missing. In forecasts made during COVID, the dummies are 0 for every future month, because using the real phase dates would let the model see the future. This affects only the forecasts made during COVID, which are scored separately. About 1 fit in 10 stops before it converges, so a second, slower search continues from there and the better fit is kept. In a sample, this moved the worst forecast by 6.5%.
 
+**LightGBM** (agreed 16 December 2026, before the model was scored): one model for all regions, with England as an eighth region. It predicts log counts per day relative to the region's average over the latest 12 months, from the region, the month, the horizon, the latest 3 months and the same month last year.
+
+- **COVID:** those months are treated as missing, which LightGBM accepts.
+- **Scored from April 2021 origins onwards,** because there is too little data before then. This covers every recent and recovery forecast, so comparisons inside those groups stay fair.
+- **Settings:** small trees, fixed in advance. There is too little data to tune on.
+- **Intervals:** the latest 12 months with data are held back, and the size of the misses on them sets the width at each horizon. The model is then refitted on everything. Quantile regression was rejected because a 95% range depends on rare extremes, and there are too few here. At long horizons the held-back misses may be slightly too small, because the model has already learned from some months between the origin and the forecast month.
+
 The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
 
 ## 6. Deliverables
@@ -116,7 +123,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | 2 | EDA notebook | Claude writes it, at Enock's request (changed 15 Dec 2026); **Enock reviews** | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness, the tests and, at Enock's request (changed 15 Dec 2026), the metrics; **Enock reviews** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests; Claude writes seasonal naive, ETS and SARIMA, at Enock's request (changed 15 and 16 Dec 2026), and **Enock reviews** them | 5 |
-| 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock** | 4 |
+| 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock**; Claude writes the LightGBM model, at Enock's request (changed 16 Dec 2026), and **Enock reviews** it | 4 |
 | 6 | Commit the test protocol, then run the final test once | **Enock** runs it; Claude reviews the protocol | 1 |
 | 7 | Streamlit app | Claude, with Enock's review | 3 |
 | 8 | Findings, model card, README | **Enock** drafts; Claude edits | 3 |
