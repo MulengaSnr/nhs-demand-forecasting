@@ -13,7 +13,7 @@ which is not committed. The held-out test months are never read into a model.
 from __future__ import annotations
 
 import os
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from typing import Any
@@ -29,24 +29,34 @@ from nhs_forecast.evaluation.backtest import (
 from nhs_forecast.evaluation.score import add_scale, summarise
 from nhs_forecast.models.baselines import seasonal_naive
 from nhs_forecast.models.ets import ets
+from nhs_forecast.models.sarima import sarima
 
 GROUPS = ["model", "target", "phase", "horizon"]
 SHOWN = ["before_covid", "recovery", "recent"]
 
 
-def build_models(covid: tuple[str, str]) -> dict[str, Forecaster]:
+def build_models(
+    covid: tuple[str, str], phases: Sequence[tuple[str, str]]
+) -> dict[str, Forecaster]:
     """Every model to compare, by name.
 
-    ``all`` versions train on every month, and ``drop`` versions treat the COVID
-    months as missing.
+    ``all`` versions train on every month, ``drop`` versions treat the COVID
+    months as missing, and ``dummies`` versions give each COVID phase its own
+    effect. SARIMA names include the non-seasonal order.
     """
-    return {
+    models: dict[str, Forecaster] = {
         "seasonal_naive": seasonal_naive,
         "ets_log_all": ets,
         "ets_log_drop": partial(ets, drop=covid),
         "ets_additive_all": partial(ets, log=False),
         "ets_additive_drop": partial(ets, log=False, drop=covid),
     }
+    for order in [(1, 0, 0), (0, 1, 1)]:
+        name = "sarima_" + "".join(map(str, order))
+        models[f"{name}_all"] = partial(sarima, order=order)
+        models[f"{name}_drop"] = partial(sarima, order=order, drop=covid)
+        models[f"{name}_dummies"] = partial(sarima, order=order, phases=phases)
+    return models
 
 
 def _backtest_one(
@@ -101,7 +111,9 @@ def main() -> None:
     reports = PROJECT_ROOT / "reports"
 
     panel = load_development(processed / "panel.csv", cfg["test"]["start"])
-    models = build_models(tuple(cfg["covid_period"]))
+    models = build_models(
+        tuple(cfg["covid_period"]), [tuple(p) for p in cfg["covid_phases"]]
+    )
     forecasts = backtest_models(models, panel, cfg, workers=os.cpu_count() or 1)
     forecasts.to_csv(processed / "backtest_forecasts.csv", index=False)
 

@@ -4,6 +4,7 @@ from functools import partial
 
 import pandas as pd
 
+from nhs_forecast.config import load_config
 from nhs_forecast.evaluation.run import GROUPS, backtest_models, build_models
 from nhs_forecast.evaluation.score import summarise
 from nhs_forecast.models.baselines import seasonal_naive
@@ -59,7 +60,24 @@ def test_results_do_not_depend_on_the_number_of_workers():
     pd.testing.assert_frame_equal(alone, shared)
 
 
-def test_ets_versions_use_the_covid_period():
-    models = build_models(("2020-03", "2021-03"))
-    drops = {k for k, m in models.items() if getattr(m, "keywords", {}).get("drop")}
-    assert drops == {"ets_log_drop", "ets_additive_drop"}
+def test_models_use_the_covid_settings():
+    covid = ("2020-03", "2021-03")
+    phases = [("2020-03", "2020-06"), ("2020-07", "2021-03")]
+    models = build_models(covid, phases)
+    assert len(models) == 11
+    for name, model in models.items():
+        settings = getattr(model, "keywords", {})
+        assert settings.get("drop") == (covid if name.endswith("_drop") else None)
+        wanted = phases if name.endswith("_dummies") else None
+        assert settings.get("phases") == wanted
+
+
+def test_configured_phases_fill_the_covid_period():
+    cfg = load_config()
+    start, end = cfg["covid_period"]
+    months = [
+        month
+        for first, last in cfg["covid_phases"]
+        for month in pd.period_range(first, last, freq="M")
+    ]
+    assert months == list(pd.period_range(start, end, freq="M"))

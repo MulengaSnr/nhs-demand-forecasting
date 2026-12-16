@@ -18,3 +18,7 @@ test:
 backtest:
   first_origin: 2017-01
 covid_period: [2020-03, 2021-03]
+covid_phases:    # one dummy each; agreed in docs/DESIGN.md, section 4
+  - [2020-03, 2020-06]   # first wave
+  - [2020-07, 2020-10]   # summer 2020
+  - [2020-11, 2021-03]   # second wave
