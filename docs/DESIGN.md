@@ -91,6 +91,8 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 
 **Seasonal naive intervals** (agreed 15 December 2026, before the model was scored): a normal spread on the log of counts per day, sized by the root mean square of past year-on-year misses, separately for each region. Percentiles of past misses were the alternative, but the first origin has only 8 of them, too few for a 95% interval. The COVID months will widen these intervals, and the COVID comparison (section 4) will measure by how much.
 
+**ETS** (agreed 16 December 2026, before the model was scored): level and seasonal effects, without a trend, on counts per day. Four versions are compared: with and without logs, and training on everything or dropping the COVID months. **Dropping means treating those months as missing**, using the state-space form of ETS in `statsmodels`, so their values have no effect. Filling them with estimates was rejected because the model would treat invented months as real, and training only on later data because early recent origins would have only a few months. ETS cannot take the COVID dummies (option b in section 4), so those are tested with SARIMA.
+
 The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
 
 ## 6. Deliverables
