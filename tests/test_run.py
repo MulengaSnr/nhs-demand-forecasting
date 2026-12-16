@@ -1,8 +1,10 @@
 """Tests for the backtest runner."""
 
+from functools import partial
+
 import pandas as pd
 
-from nhs_forecast.evaluation.run import GROUPS, backtest_models
+from nhs_forecast.evaluation.run import GROUPS, backtest_models, build_models
 from nhs_forecast.evaluation.score import summarise
 from nhs_forecast.models.baselines import seasonal_naive
 
@@ -48,3 +50,16 @@ def test_the_scale_belongs_to_the_target():
     out = backtest_models({"m": seasonal_naive}, make_panel(), CFG)
     scores = summarise(out, by=GROUPS).set_index(["target", "horizon"])["mase"]
     pd.testing.assert_series_equal(scores["y"], scores["z"])
+
+
+def test_results_do_not_depend_on_the_number_of_workers():
+    models = {"one": seasonal_naive, "two": partial(seasonal_naive, season=6)}
+    alone = backtest_models(models, make_panel(), CFG)
+    shared = backtest_models(models, make_panel(), CFG, workers=2)
+    pd.testing.assert_frame_equal(alone, shared)
+
+
+def test_ets_versions_use_the_covid_period():
+    models = build_models(("2020-03", "2021-03"))
+    drops = {k for k, m in models.items() if getattr(m, "keywords", {}).get("drop")}
+    assert drops == {"ets_log_drop", "ets_additive_drop"}
