@@ -91,6 +91,8 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 
 **Seasonal naive intervals** (agreed 15 December 2026, before the model was scored): a normal spread on the log of counts per day, sized by the root mean square of past year-on-year misses, separately for each region. Percentiles of past misses were the alternative, but the first origin has only 8 of them, too few for a 95% interval. The COVID months will widen these intervals, and the COVID comparison (section 4) will measure by how much.
 
+**ETS** (agreed 16 December 2026, before the model was scored): level and seasonal effects, without a trend, on counts per day. Four versions are compared: with and without logs, and training on everything or dropping the COVID months. **Dropping means treating those months as missing**, using the state-space form of ETS in `statsmodels`, so their values have no effect. Filling them with estimates was rejected because the model would treat invented months as real, and training only on later data because early recent origins would have only a few months. ETS cannot take the COVID dummies (option b in section 4), so those are tested with SARIMA.
+
 The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
 
 ## 6. Deliverables
@@ -111,7 +113,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | 1 | Download provider files, build the regional panel, region and merger mapping, data checks | Claude writes the downloader and, at Enock's request (changed 14 and 15 Dec 2026), the data checks and the filling of missing returns; **Enock reviews** | 3 |
 | 2 | EDA notebook | Claude writes it, at Enock's request (changed 15 Dec 2026); **Enock reviews** | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness, the tests and, at Enock's request (changed 15 Dec 2026), the metrics; **Enock reviews** | 2 |
-| 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests; Claude writes seasonal naive, at Enock's request (changed 15 Dec 2026), and **Enock reviews** it | 5 |
+| 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests; Claude writes seasonal naive and ETS, at Enock's request (changed 15 and 16 Dec 2026), and **Enock reviews** them | 5 |
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock** | 4 |
 | 6 | Commit the test protocol, then run the final test once | **Enock** runs it; Claude reviews the protocol | 1 |
 | 7 | Streamlit app | Claude, with Enock's review | 3 |
