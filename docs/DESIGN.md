@@ -100,6 +100,8 @@ _Drafted 17 December 2026, before the test months were used by any model. The ro
 | Type 1 attendances | 0.38 / 0.43 | 0.59 / 0.68 | 81% / 80% | Yes |
 | Emergency admissions | 0.26 / 0.35 | 0.47 / 0.46 | 90% / 93% | **No:** more accurate than seasonal naive, but its ranges were too wide |
 
+**Known weakness, found after the test** (17 December 2026, while building the app): the attendance model forecasts April too low. At 3 and 6 months ahead, the average miss in April was -4.2% in the recent backtest and -5.1% in the final test. ETS and the same SARIMA with the COVID months dropped missed April by only about -1% in the backtest. The likely cause is that one dummy covers March to June 2020, although April fell far more than the other months (48% below 2019 in England, against 24% to 33%), so some of the drop is learned as seasonal. This has not been tested. The model is not changed, because the protocol does not allow it after the test. The app and the findings must say so.
+
 ## 5. Models
 
 | # | Model | Why |
