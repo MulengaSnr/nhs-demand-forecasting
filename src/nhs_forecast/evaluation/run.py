@@ -5,6 +5,7 @@ Writes to ``reports/``:
 - ``backtest_scores.csv``: scores by model, target, COVID phase and horizon,
   across all geographies. The ``recent`` phase is the main result.
 - ``backtest_by_region.csv``: the same for each geography.
+- ``england_comparison.csv``: England forecast directly, or by adding up regions.
 
 Every individual forecast goes to ``data/processed/backtest_forecasts.csv``,
 which is not committed. The held-out test months are never read into a model.
@@ -32,6 +33,7 @@ from nhs_forecast.evaluation.backtest import (
     load_development,
     run_backtest,
 )
+from nhs_forecast.evaluation.england import compare_england
 from nhs_forecast.evaluation.score import add_scale, summarise
 from nhs_forecast.models.baselines import seasonal_naive
 from nhs_forecast.models.ets import ets
@@ -181,6 +183,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     by_region = summarise(reported, by=[*GROUPS[:2], "region", *GROUPS[2:]])
     scores.round(4).to_csv(reports / "backtest_scores.csv", index=False)
     by_region.round(4).to_csv(reports / "backtest_by_region.csv", index=False)
+    england = compare_england(reported)
+    england.round(4).to_csv(reports / "england_comparison.csv", index=False)
 
     shown = scores[scores["phase"].isin(SHOWN)]
     print(shown.round(2).to_string(index=False))

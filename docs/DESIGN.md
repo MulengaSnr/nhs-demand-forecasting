@@ -102,6 +102,23 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 - **Settings:** small trees, fixed in advance. There is too little data to tune on.
 - **Intervals:** the latest 12 months with data are held back, and the size of the misses on them sets the width at each horizon. The model is then refitted on everything. Quantile regression was rejected because a 95% range depends on rare extremes, and there are too few here. At long horizons the held-back misses may be slightly too small, because the model has already learned from some months between the origin and the forecast month.
 
+**England, directly or as the sum of its regions** (agreed 17 December 2026, before the sum was scored; the direct England scores had already been seen): every model is compared both ways, on the same months and with England's own MASE scale.
+
+- **Range for the sum:** the regions' lower and upper limits are added up. This assumes that regions always miss together, so the range is somewhat too wide. In the recent backtest, the average correlation between regions' misses was 0.43 to 0.84 at 3 and 6 months, for four of the stronger models. Treating regions as independent would be far too narrow, and estimating the correlation from past misses would be more complex, with few misses outside COVID for the early recent origins.
+- **Decision rule:** England is forecast directly by default, because its range comes straight from the model. The sum is used only if its MASE is at least 5% lower at both 3 and 6 months on the recent group, for the model chosen for that target. The 5% is a judgement, to avoid switching on noise.
+- **Consequence:** direct England forecasts do not add up exactly from the regional ones, so the app must say so.
+
+**Final models** (chosen by Enock, 17 December 2026, from the backtest and before the final test):
+
+| Target | Model | MASE, 3 / 6 months | 80% coverage, 3 / 6 months | Meets the success criterion? |
+|---|---|---|---|---|
+| Emergency admissions | ETS on logs, COVID months dropped (`ets_log_drop`) | 0.31 / 0.39 | 78% / 80% | Yes |
+| Type 1 attendances | SARIMA (0,1,1)(0,1,1) with COVID dummies (`sarima_011_dummies`) | 0.33 / 0.31 | 90% / 90% | **No:** its ranges are too wide |
+
+Scores are for the recent group, across all 8 geographies. England is forecast directly for both targets, because neither model meets the 5% rule above.
+
+For attendances, only SARIMA (1,0,0) with the COVID months dropped meets the criterion, but at 6 months it barely beats seasonal naive (0.412 against 0.413). The chosen model is clearly more accurate, and for winter planning a range that is slightly too wide is safer than one that is too narrow, like that of ETS (72% at 3 months). The findings must say that it missed the coverage target in the backtest. With 12 versions compared, some of each model's lead may be luck.
+
 The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
 
 ## 6. Deliverables
@@ -123,7 +140,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | 2 | EDA notebook | Claude writes it, at Enock's request (changed 15 Dec 2026); **Enock reviews** | 3 |
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness, the tests and, at Enock's request (changed 15 Dec 2026), the metrics; **Enock reviews** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests; Claude writes seasonal naive, ETS and SARIMA, at Enock's request (changed 15 and 16 Dec 2026), and **Enock reviews** them | 5 |
-| 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock**; Claude writes the LightGBM model, at Enock's request (changed 16 Dec 2026), and **Enock reviews** it | 4 |
+| 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock**; Claude writes the LightGBM model and the England comparison, at Enock's request (changed 16 and 17 Dec 2026), and **Enock reviews** them | 4 |
 | 6 | Commit the test protocol, then run the final test once | **Enock** runs it; Claude reviews the protocol | 1 |
 | 7 | Streamlit app | Claude, with Enock's review | 3 |
 | 8 | Findings, model card, README | **Enock** drafts; Claude edits | 3 |
