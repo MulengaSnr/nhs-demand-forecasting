@@ -1,0 +1,22 @@
+{
+  "commit": "fb2bd997aba2e8785011f314bec90c76bf7e33f0",
+  "panel_sha256": "8b875ed1c7defe2f544e2c9d80295938962cda818167d7e36592456d7408ec14",
+  "test_months": [
+    "2025-12",
+    "2026-11"
+  ],
+  "verdicts": {
+    "type1_attendances_unbooked": {
+      "model": "sarima_011_dummies",
+      "beats_seasonal_naive": true,
+      "coverage_in_range": true,
+      "meets_criterion": true
+    },
+    "type1_emergency_admissions": {
+      "model": "ets_log_drop",
+      "beats_seasonal_naive": true,
+      "coverage_in_range": false,
+      "meets_criterion": false
+    }
+  }
+}

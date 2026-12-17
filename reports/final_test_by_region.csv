@@ -1,0 +1,129 @@
+target,model,region,horizon,forecasts,mase,coverage_80,interval_score_80,coverage_95,interval_score_95
+type1_attendances_unbooked,sarima_011_dummies,EAST OF ENGLAND,1,12,0.3973,0.9167,1.638,1.0,2.2903
+type1_attendances_unbooked,sarima_011_dummies,EAST OF ENGLAND,3,10,0.4128,0.8,1.6272,1.0,2.3421
+type1_attendances_unbooked,sarima_011_dummies,EAST OF ENGLAND,6,7,0.4361,0.7143,1.6128,1.0,2.4504
+type1_attendances_unbooked,sarima_011_dummies,EAST OF ENGLAND,12,1,0.9117,0.0,2.2374,1.0,2.54
+type1_attendances_unbooked,sarima_011_dummies,ENGLAND,1,12,0.3509,0.9167,1.566,1.0,2.2528
+type1_attendances_unbooked,sarima_011_dummies,ENGLAND,3,10,0.3865,0.8,1.5735,1.0,2.2823
+type1_attendances_unbooked,sarima_011_dummies,ENGLAND,6,7,0.4471,0.7143,1.6275,1.0,2.3479
+type1_attendances_unbooked,sarima_011_dummies,ENGLAND,12,1,0.9699,0.0,3.2833,1.0,2.3745
+type1_attendances_unbooked,sarima_011_dummies,LONDON,1,12,0.4098,0.8333,1.5831,1.0,2.123
+type1_attendances_unbooked,sarima_011_dummies,LONDON,3,10,0.4945,0.6,2.0678,1.0,2.2638
+type1_attendances_unbooked,sarima_011_dummies,LONDON,6,7,0.5992,0.7143,2.4129,1.0,2.62
+type1_attendances_unbooked,sarima_011_dummies,LONDON,12,1,1.199,0.0,6.0924,0.0,4.6336
+type1_attendances_unbooked,sarima_011_dummies,MIDLANDS,1,12,0.1874,0.9167,1.5837,1.0,2.3067
+type1_attendances_unbooked,sarima_011_dummies,MIDLANDS,3,10,0.1702,0.9,1.5931,1.0,2.3987
+type1_attendances_unbooked,sarima_011_dummies,MIDLANDS,6,7,0.1399,1.0,1.6685,1.0,2.554
+type1_attendances_unbooked,sarima_011_dummies,MIDLANDS,12,1,0.269,1.0,1.7842,1.0,2.7315
+type1_attendances_unbooked,sarima_011_dummies,NORTH EAST AND YORKSHIRE,1,12,0.4402,0.9167,1.5267,1.0,2.244
+type1_attendances_unbooked,sarima_011_dummies,NORTH EAST AND YORKSHIRE,3,10,0.52,0.7,1.6797,1.0,2.2355
+type1_attendances_unbooked,sarima_011_dummies,NORTH EAST AND YORKSHIRE,6,7,0.651,0.5714,2.2408,1.0,2.2415
+type1_attendances_unbooked,sarima_011_dummies,NORTH EAST AND YORKSHIRE,12,1,1.0059,0.0,4.1516,1.0,2.1891
+type1_attendances_unbooked,sarima_011_dummies,NORTH WEST,1,12,0.3684,1.0,1.5154,1.0,2.3191
+type1_attendances_unbooked,sarima_011_dummies,NORTH WEST,3,10,0.347,0.9,1.6583,1.0,2.3956
+type1_attendances_unbooked,sarima_011_dummies,NORTH WEST,6,7,0.3432,0.8571,1.7589,1.0,2.5345
+type1_attendances_unbooked,sarima_011_dummies,NORTH WEST,12,1,0.9796,0.0,2.5303,1.0,2.6783
+type1_attendances_unbooked,sarima_011_dummies,SOUTH EAST,1,12,0.3588,1.0,1.6176,1.0,2.4756
+type1_attendances_unbooked,sarima_011_dummies,SOUTH EAST,3,10,0.3836,0.9,1.7637,1.0,2.5568
+type1_attendances_unbooked,sarima_011_dummies,SOUTH EAST,6,7,0.3856,1.0,1.7751,1.0,2.7168
+type1_attendances_unbooked,sarima_011_dummies,SOUTH EAST,12,1,0.9173,1.0,1.8873,1.0,2.889
+type1_attendances_unbooked,sarima_011_dummies,SOUTH WEST,1,12,0.3141,0.8333,1.5792,1.0,2.3088
+type1_attendances_unbooked,sarima_011_dummies,SOUTH WEST,3,10,0.3201,0.9,1.681,1.0,2.4217
+type1_attendances_unbooked,sarima_011_dummies,SOUTH WEST,6,7,0.4113,0.8571,1.7846,1.0,2.6113
+type1_attendances_unbooked,sarima_011_dummies,SOUTH WEST,12,1,1.1903,0.0,4.5286,1.0,2.7158
+type1_attendances_unbooked,seasonal_naive,EAST OF ENGLAND,1,12,0.5985,1.0,5.0522,1.0,7.7794
+type1_attendances_unbooked,seasonal_naive,EAST OF ENGLAND,3,10,0.6092,1.0,5.0542,1.0,7.7829
+type1_attendances_unbooked,seasonal_naive,EAST OF ENGLAND,6,7,0.7612,1.0,5.1069,1.0,7.8647
+type1_attendances_unbooked,seasonal_naive,EAST OF ENGLAND,12,1,1.3819,1.0,4.9634,1.0,7.645
+type1_attendances_unbooked,seasonal_naive,ENGLAND,1,12,0.5775,1.0,5.2846,1.0,8.1424
+type1_attendances_unbooked,seasonal_naive,ENGLAND,3,10,0.6087,1.0,5.3008,1.0,8.1678
+type1_attendances_unbooked,seasonal_naive,ENGLAND,6,7,0.6959,1.0,5.3793,1.0,8.2894
+type1_attendances_unbooked,seasonal_naive,ENGLAND,12,1,0.9271,1.0,5.4048,1.0,8.3303
+type1_attendances_unbooked,seasonal_naive,LONDON,1,12,0.4927,1.0,5.2585,1.0,8.1287
+type1_attendances_unbooked,seasonal_naive,LONDON,3,10,0.5282,1.0,5.2507,1.0,8.1174
+type1_attendances_unbooked,seasonal_naive,LONDON,6,7,0.6296,1.0,5.3,1.0,8.1947
+type1_attendances_unbooked,seasonal_naive,LONDON,12,1,1.0148,1.0,5.3877,1.0,8.3326
+type1_attendances_unbooked,seasonal_naive,MIDLANDS,1,12,0.5322,1.0,5.175,1.0,7.9853
+type1_attendances_unbooked,seasonal_naive,MIDLANDS,3,10,0.5569,1.0,5.1978,1.0,8.0211
+type1_attendances_unbooked,seasonal_naive,MIDLANDS,6,7,0.5756,1.0,5.2752,1.0,8.1413
+type1_attendances_unbooked,seasonal_naive,MIDLANDS,12,1,0.3618,1.0,5.3338,1.0,8.2337
+type1_attendances_unbooked,seasonal_naive,NORTH EAST AND YORKSHIRE,1,12,0.5668,1.0,4.8265,1.0,7.4296
+type1_attendances_unbooked,seasonal_naive,NORTH EAST AND YORKSHIRE,3,10,0.5781,1.0,4.8439,1.0,7.4568
+type1_attendances_unbooked,seasonal_naive,NORTH EAST AND YORKSHIRE,6,7,0.6715,1.0,4.9175,1.0,7.5706
+type1_attendances_unbooked,seasonal_naive,NORTH EAST AND YORKSHIRE,12,1,0.5669,1.0,5.0042,1.0,7.7052
+type1_attendances_unbooked,seasonal_naive,NORTH WEST,1,12,0.5154,1.0,4.9308,1.0,7.5908
+type1_attendances_unbooked,seasonal_naive,NORTH WEST,3,10,0.4871,1.0,4.9534,1.0,7.6261
+type1_attendances_unbooked,seasonal_naive,NORTH WEST,6,7,0.5277,1.0,5.0468,1.0,7.7706
+type1_attendances_unbooked,seasonal_naive,NORTH WEST,12,1,0.7572,1.0,5.1525,1.0,7.9345
+type1_attendances_unbooked,seasonal_naive,SOUTH EAST,1,12,0.5323,1.0,5.0806,1.0,7.8212
+type1_attendances_unbooked,seasonal_naive,SOUTH EAST,3,10,0.5611,1.0,5.0785,1.0,7.8183
+type1_attendances_unbooked,seasonal_naive,SOUTH EAST,6,7,0.6862,1.0,5.1383,1.0,7.9111
+type1_attendances_unbooked,seasonal_naive,SOUTH EAST,12,1,1.2257,1.0,5.1276,1.0,7.8959
+type1_attendances_unbooked,seasonal_naive,SOUTH WEST,1,12,0.816,1.0,5.0843,1.0,7.8314
+type1_attendances_unbooked,seasonal_naive,SOUTH WEST,3,10,0.8299,1.0,5.1412,1.0,7.9194
+type1_attendances_unbooked,seasonal_naive,SOUTH WEST,6,7,0.9057,1.0,5.2674,1.0,8.1146
+type1_attendances_unbooked,seasonal_naive,SOUTH WEST,12,1,1.3186,1.0,5.1591,1.0,7.949
+type1_emergency_admissions,ets_log_drop,EAST OF ENGLAND,1,12,0.2567,0.5833,1.0246,1.0,1.0268
+type1_emergency_admissions,ets_log_drop,EAST OF ENGLAND,3,10,0.326,0.7,1.2907,1.0,1.6932
+type1_emergency_admissions,ets_log_drop,EAST OF ENGLAND,6,7,0.54,0.8571,1.6139,1.0,2.3524
+type1_emergency_admissions,ets_log_drop,EAST OF ENGLAND,12,1,0.8759,1.0,2.117,1.0,3.2418
+type1_emergency_admissions,ets_log_drop,ENGLAND,1,12,0.1672,0.75,0.8243,1.0,0.8367
+type1_emergency_admissions,ets_log_drop,ENGLAND,3,10,0.1662,1.0,0.9235,1.0,1.4126
+type1_emergency_admissions,ets_log_drop,ENGLAND,6,7,0.2309,1.0,1.3101,1.0,2.0045
+type1_emergency_admissions,ets_log_drop,ENGLAND,12,1,0.318,1.0,1.8295,1.0,2.8001
+type1_emergency_admissions,ets_log_drop,LONDON,1,12,0.1575,0.9167,0.6405,1.0,0.8731
+type1_emergency_admissions,ets_log_drop,LONDON,3,10,0.2141,1.0,0.9796,1.0,1.4988
+type1_emergency_admissions,ets_log_drop,LONDON,6,7,0.1179,1.0,1.3973,1.0,2.1388
+type1_emergency_admissions,ets_log_drop,LONDON,12,1,0.0588,1.0,1.9382,1.0,2.969
+type1_emergency_admissions,ets_log_drop,MIDLANDS,1,12,0.2283,0.9167,0.7998,0.9167,1.2386
+type1_emergency_admissions,ets_log_drop,MIDLANDS,3,10,0.3487,0.7,1.1882,1.0,1.4562
+type1_emergency_admissions,ets_log_drop,MIDLANDS,6,7,0.6252,0.7143,2.221,1.0,2.0061
+type1_emergency_admissions,ets_log_drop,MIDLANDS,12,1,0.8639,1.0,1.7996,1.0,2.7551
+type1_emergency_admissions,ets_log_drop,NORTH EAST AND YORKSHIRE,1,12,0.2396,0.75,1.1342,1.0,1.2461
+type1_emergency_admissions,ets_log_drop,NORTH EAST AND YORKSHIRE,3,10,0.2839,1.0,1.0878,1.0,1.664
+type1_emergency_admissions,ets_log_drop,NORTH EAST AND YORKSHIRE,6,7,0.2386,1.0,1.4222,1.0,2.1757
+type1_emergency_admissions,ets_log_drop,NORTH EAST AND YORKSHIRE,12,1,0.0279,1.0,1.9158,1.0,2.9317
+type1_emergency_admissions,ets_log_drop,NORTH WEST,1,12,0.2051,0.9167,0.8627,1.0,1.2227
+type1_emergency_admissions,ets_log_drop,NORTH WEST,3,10,0.1648,1.0,1.1407,1.0,1.745
+type1_emergency_admissions,ets_log_drop,NORTH WEST,6,7,0.1733,1.0,1.5338,1.0,2.3467
+type1_emergency_admissions,ets_log_drop,NORTH WEST,12,1,0.1991,1.0,2.1191,1.0,3.2437
+type1_emergency_admissions,ets_log_drop,SOUTH EAST,1,12,0.2279,0.75,1.1816,0.9167,1.8229
+type1_emergency_admissions,ets_log_drop,SOUTH EAST,3,10,0.3282,0.9,1.3864,1.0,1.8671
+type1_emergency_admissions,ets_log_drop,SOUTH EAST,6,7,0.4401,0.8571,1.8634,1.0,2.6604
+type1_emergency_admissions,ets_log_drop,SOUTH EAST,12,1,0.601,1.0,2.4477,1.0,3.7492
+type1_emergency_admissions,ets_log_drop,SOUTH WEST,1,12,0.2447,0.75,1.0953,0.9167,1.5172
+type1_emergency_admissions,ets_log_drop,SOUTH WEST,3,10,0.231,0.9,1.2892,1.0,1.9351
+type1_emergency_admissions,ets_log_drop,SOUTH WEST,6,7,0.4359,1.0,1.7786,1.0,2.722
+type1_emergency_admissions,ets_log_drop,SOUTH WEST,12,1,0.6534,1.0,2.4917,1.0,3.816
+type1_emergency_admissions,seasonal_naive,EAST OF ENGLAND,1,12,0.382,1.0,3.7973,1.0,5.8288
+type1_emergency_admissions,seasonal_naive,EAST OF ENGLAND,3,10,0.3972,1.0,3.7658,1.0,5.7806
+type1_emergency_admissions,seasonal_naive,EAST OF ENGLAND,6,7,0.451,1.0,3.7877,1.0,5.8146
+type1_emergency_admissions,seasonal_naive,EAST OF ENGLAND,12,1,0.8831,1.0,3.6643,1.0,5.6257
+type1_emergency_admissions,seasonal_naive,ENGLAND,1,12,0.2542,1.0,4.0414,1.0,6.2021
+type1_emergency_admissions,seasonal_naive,ENGLAND,3,10,0.2348,1.0,4.0149,1.0,6.1616
+type1_emergency_admissions,seasonal_naive,ENGLAND,6,7,0.2546,1.0,4.044,1.0,6.2065
+type1_emergency_admissions,seasonal_naive,ENGLAND,12,1,0.3184,1.0,3.9267,1.0,6.027
+type1_emergency_admissions,seasonal_naive,LONDON,1,12,0.8876,1.0,3.9745,1.0,6.1139
+type1_emergency_admissions,seasonal_naive,LONDON,3,10,0.8266,1.0,3.9691,1.0,6.1058
+type1_emergency_admissions,seasonal_naive,LONDON,6,7,0.8559,1.0,4.028,1.0,6.1967
+type1_emergency_admissions,seasonal_naive,LONDON,12,1,0.0983,1.0,3.7317,1.0,5.7413
+type1_emergency_admissions,seasonal_naive,MIDLANDS,1,12,0.5484,1.0,3.9378,1.0,6.0486
+type1_emergency_admissions,seasonal_naive,MIDLANDS,3,10,0.5203,1.0,3.9005,1.0,5.9915
+type1_emergency_admissions,seasonal_naive,MIDLANDS,6,7,0.486,1.0,3.8862,1.0,5.9698
+type1_emergency_admissions,seasonal_naive,MIDLANDS,12,1,0.8589,1.0,3.7949,1.0,5.83
+type1_emergency_admissions,seasonal_naive,NORTH EAST AND YORKSHIRE,1,12,0.2072,1.0,4.6169,1.0,7.0836
+type1_emergency_admissions,seasonal_naive,NORTH EAST AND YORKSHIRE,3,10,0.1788,1.0,4.5836,1.0,7.0327
+type1_emergency_admissions,seasonal_naive,NORTH EAST AND YORKSHIRE,6,7,0.1066,1.0,4.6163,1.0,7.0831
+type1_emergency_admissions,seasonal_naive,NORTH EAST AND YORKSHIRE,12,1,0.035,1.0,4.6294,1.0,7.1037
+type1_emergency_admissions,seasonal_naive,NORTH WEST,1,12,0.4738,1.0,3.6695,1.0,5.6269
+type1_emergency_admissions,seasonal_naive,NORTH WEST,3,10,0.4425,1.0,3.6668,1.0,5.6228
+type1_emergency_admissions,seasonal_naive,NORTH WEST,6,7,0.3377,1.0,3.7351,1.0,5.7278
+type1_emergency_admissions,seasonal_naive,NORTH WEST,12,1,0.1488,1.0,3.7888,1.0,5.8104
+type1_emergency_admissions,seasonal_naive,SOUTH EAST,1,12,0.7468,1.0,4.0516,1.0,6.2197
+type1_emergency_admissions,seasonal_naive,SOUTH EAST,3,10,0.7466,1.0,4.0357,1.0,6.1953
+type1_emergency_admissions,seasonal_naive,SOUTH EAST,6,7,0.7851,1.0,4.0867,1.0,6.2738
+type1_emergency_admissions,seasonal_naive,SOUTH EAST,12,1,0.6225,1.0,3.8779,1.0,5.9538
+type1_emergency_admissions,seasonal_naive,SOUTH WEST,1,12,0.4645,1.0,3.8922,1.0,5.9726
+type1_emergency_admissions,seasonal_naive,SOUTH WEST,3,10,0.3871,1.0,3.8872,1.0,5.9651
+type1_emergency_admissions,seasonal_naive,SOUTH WEST,6,7,0.3873,1.0,3.9511,1.0,6.0634
+type1_emergency_admissions,seasonal_naive,SOUTH WEST,12,1,0.6614,1.0,3.9749,1.0,6.1004

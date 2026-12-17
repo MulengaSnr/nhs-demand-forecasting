@@ -1,0 +1,17 @@
+target,model,horizon,forecasts,mase,coverage_80,interval_score_80,coverage_95,interval_score_95
+type1_attendances_unbooked,sarima_011_dummies,1,96,0.3534,0.9167,1.5762,1.0,2.29
+type1_attendances_unbooked,sarima_011_dummies,3,80,0.3793,0.8125,1.7055,1.0,2.3621
+type1_attendances_unbooked,sarima_011_dummies,6,56,0.4267,0.8036,1.8601,1.0,2.5096
+type1_attendances_unbooked,sarima_011_dummies,12,8,0.9303,0.25,3.3119,0.875,2.844
+type1_attendances_unbooked,seasonal_naive,1,96,0.5789,1.0,5.0866,1.0,7.8386
+type1_attendances_unbooked,seasonal_naive,3,80,0.5949,1.0,5.1026,1.0,7.8637
+type1_attendances_unbooked,seasonal_naive,6,56,0.6817,1.0,5.1789,1.0,7.9821
+type1_attendances_unbooked,seasonal_naive,12,8,0.9443,1.0,5.1916,1.0,8.0033
+type1_emergency_admissions,ets_log_drop,1,96,0.2159,0.7917,0.9454,0.9688,1.223
+type1_emergency_admissions,ets_log_drop,3,80,0.2579,0.9,1.1608,1.0,1.659
+type1_emergency_admissions,ets_log_drop,6,56,0.3502,0.9286,1.6425,1.0,2.3008
+type1_emergency_admissions,ets_log_drop,12,8,0.4498,1.0,2.0823,1.0,3.1883
+type1_emergency_admissions,seasonal_naive,1,96,0.4956,1.0,3.9976,1.0,6.137
+type1_emergency_admissions,seasonal_naive,3,80,0.4667,1.0,3.978,1.0,6.107
+type1_emergency_admissions,seasonal_naive,6,56,0.458,1.0,4.0169,1.0,6.167
+type1_emergency_admissions,seasonal_naive,12,8,0.4533,1.0,3.9236,1.0,6.024
