@@ -6,8 +6,8 @@ setup:   ## Create the virtual environment and install dependencies
 data:    ## Download NHS England files and build data/processed/panel.csv
 	uv run python -m nhs_forecast.data.build
 
-backtest: ## Score every model on past data and save the tables in reports/ (about 30 minutes)
-	OMP_NUM_THREADS=1 uv run python -m nhs_forecast.evaluation.run
+backtest: ## Score every model on past data and save the tables in reports/ (about 30 minutes; ONLY="lgbm_drop" reruns just that model)
+	OMP_NUM_THREADS=1 uv run python -m nhs_forecast.evaluation.run $(if $(ONLY),--only $(ONLY))
 
 lint:    ## Static checks (PEP 8, imports, docstrings, common bugs)
 	uv run ruff check .
