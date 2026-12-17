@@ -17,6 +17,8 @@ test:
   start: 2025-12   # last 12 months, evaluated once
 backtest:
   first_origin: 2017-01
+  later_first_origin:     # models that need more history before they start
+    lgbm_drop: 2021-04    # agreed in docs/DESIGN.md, section 5
 covid_period: [2020-03, 2021-03]
 covid_phases:    # one dummy each; agreed in docs/DESIGN.md, section 4
   - [2020-03, 2020-06]   # first wave
