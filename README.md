@@ -2,7 +2,7 @@
 
 Monthly forecasts of A&E attendances and emergency admissions for England and the 7 NHS regions, with prediction intervals and honest backtesting. Built on public NHS England statistics.
 
-> **Status: in progress (step 5 scored, choosing the final models).** The exploratory analysis is in [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb); start with its summary, section 8. See [`docs/DESIGN.md`](docs/DESIGN.md) for the plan, the evaluation protocol and the data issues it handles.
+> **Status: in progress (step 5 done, final models chosen).** The exploratory analysis is in [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb); start with its summary, section 8. See [`docs/DESIGN.md`](docs/DESIGN.md) for the plan, the evaluation protocol and the data issues it handles.
 
 **Problem:** regional urgent and emergency care planners commit winter capacity months ahead. They need to know how much demand to expect, and how uncertain that estimate is.
 
@@ -18,4 +18,4 @@ make check        # lint + tests
 ```
 
 ## Next steps
-Choose the final model for each target. Step 6: commit the test protocol, then run the final test once.
+Step 6: commit the test protocol, then run the final test once.

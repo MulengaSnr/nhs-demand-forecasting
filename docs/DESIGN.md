@@ -108,6 +108,17 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 - **Decision rule:** England is forecast directly by default, because its range comes straight from the model. The sum is used only if its MASE is at least 5% lower at both 3 and 6 months on the recent group, for the model chosen for that target. The 5% is a judgement, to avoid switching on noise.
 - **Consequence:** direct England forecasts do not add up exactly from the regional ones, so the app must say so.
 
+**Final models** (chosen by Enock, 17 December 2026, from the backtest and before the final test):
+
+| Target | Model | MASE, 3 / 6 months | 80% coverage, 3 / 6 months | Meets the success criterion? |
+|---|---|---|---|---|
+| Emergency admissions | ETS on logs, COVID months dropped (`ets_log_drop`) | 0.31 / 0.39 | 78% / 80% | Yes |
+| Type 1 attendances | SARIMA (0,1,1)(0,1,1) with COVID dummies (`sarima_011_dummies`) | 0.33 / 0.31 | 90% / 90% | **No:** its ranges are too wide |
+
+Scores are for the recent group, across all 8 geographies. England is forecast directly for both targets, because neither model meets the 5% rule above.
+
+For attendances, only SARIMA (1,0,0) with the COVID months dropped meets the criterion, but at 6 months it barely beats seasonal naive (0.412 against 0.413). The chosen model is clearly more accurate, and for winter planning a range that is slightly too wide is safer than one that is too narrow, like that of ETS (72% at 3 months). The findings must say that it missed the coverage target in the backtest. With 12 versions compared, some of each model's lead may be luck.
+
 The libraries are `statsmodels` and `lightgbm`. The plan avoids AutoML and all-in-one forecasting frameworks, so that each step can be explained.
 
 ## 6. Deliverables
