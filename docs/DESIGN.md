@@ -79,6 +79,20 @@ _Accuracy, tested on months before COVID where the true figure is known:_ for a 
 - **Why there are three groups** (changed 15 December 2026, **after** seeing the seasonal naive scores, and before any other model was run): these forecasts were first averaged as one "normal" group. Its 80% coverage of 82% to 88% looked good, but mixed intervals that were too narrow before COVID with ones that were far too wide after it.
 - **Reading MASE after COVID:** its scale includes the COVID months, so for attendances it more than triples, and MASE falls without the forecasts getting better. Compare models with seasonal naive inside the same group, not with 1 and not between groups.
 
+### Final test protocol
+
+_Drafted 17 December 2026, before the test months were used by any model. The rolling design was agreed by Enock the same day._
+
+- **Months:** December 2025 to November 2026, from the panel whose checksum is in `configs/default.yaml`.
+- **Models:** only the final model for each target (section 5) and seasonal naive. Settings are fixed. Each model is refitted at every origin, as in the backtest.
+- **Rolling origins:** one forecast from each month-end, November 2025 to October 2026. Later origins see earlier test months, as a planner would. Forecasts beyond November 2026 are dropped.
+- **Number of forecasts for each area:** 12 at 1 month ahead, 10 at 3 months, 7 at 6 months and 1 at 12 months. With 8 areas that is 96, 80, 56 and 8. The 12-month scores are reported, but are too few to draw conclusions from.
+- **England** is forecast directly, as one of the 8 areas.
+- **Success criterion:** as in section 3, for each target: MASE below seasonal naive at both 3 and 6 months, and 80% coverage from 75% to 85% at both. The two parts are reported separately as well as together.
+- **What to expect from coverage:** one year is too short to measure it well, because forecasts overlap and regions miss together. In 33 past 12-month windows, run the same way on the development data, coverage at 3 and 6 months ranged from 66% to 100% for the attendance model and 43% to 100% for the admissions model. The chosen models beat seasonal naive at both horizons in 31 of the 33 windows for each target, but coverage was in range at both horizons in only 2 (attendances) and 4 (admissions). Missing the full criterion is therefore the likely result, even if the models work as well as they did in the backtest. The criterion is not changed because of this. The backtest remains the better evidence on coverage.
+- **One run:** `make evaluate` refuses to run if results exist or anything is uncommitted, and records the commit it used.
+- **Afterwards:** the results are reported whatever they are, and no model, setting or rule is changed because of them. If a fault in the code is found, it is fixed and rerun, and both sets of results are reported with the reason.
+
 ## 5. Models
 
 | # | Model | Why |
@@ -141,7 +155,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness, the tests and, at Enock's request (changed 15 Dec 2026), the metrics; **Enock reviews** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests; Claude writes seasonal naive, ETS and SARIMA, at Enock's request (changed 15 and 16 Dec 2026), and **Enock reviews** them | 5 |
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock**; Claude writes the LightGBM model and the England comparison, at Enock's request (changed 16 and 17 Dec 2026), and **Enock reviews** them | 4 |
-| 6 | Commit the test protocol, then run the final test once | **Enock** runs it; Claude reviews the protocol | 1 |
+| 6 | Commit the test protocol, then run the final test once | **Enock** runs it; Claude drafts the protocol and writes the code, at Enock's request (changed 17 Dec 2026), and **Enock reviews** them | 1 |
 | 7 | Streamlit app | Claude, with Enock's review | 3 |
 | 8 | Findings, model card, README | **Enock** drafts; Claude edits | 3 |
 | | **Total** | | **≈ 25** |
