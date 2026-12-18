@@ -1,4 +1,4 @@
-.PHONY: setup data backtest evaluate lint format test check
+.PHONY: setup data backtest evaluate forecast app lint format test check
 
 setup:   ## Create the virtual environment and install dependencies
 	uv sync
@@ -11,6 +11,12 @@ backtest: ## Score every model on past data and save the tables in reports/ (abo
 
 evaluate: ## Run the final test. ONCE ONLY: read docs/DESIGN.md, section 4, first
 	OMP_NUM_THREADS=1 uv run python -m nhs_forecast.evaluation.final
+
+forecast: ## Forecast the next 12 months and save them for the app
+	OMP_NUM_THREADS=1 uv run python -m nhs_forecast.forecast
+
+app:     ## Open the app in a browser
+	uv run streamlit run app/streamlit_app.py
 
 lint:    ## Static checks (PEP 8, imports, docstrings, common bugs)
 	uv run ruff check .
