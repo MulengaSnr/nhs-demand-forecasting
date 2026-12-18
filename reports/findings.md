@@ -29,9 +29,9 @@ _Write last. Three or four sentences: what was forecast, whether it beat "same m
 - _For a planner who plans to the top of the range: too wide means some over-provision, too narrow means being caught short. Say which you think matters more._
 - The ranges are still much tighter than those of "same month last year": the interval score at 3 months is 1.71 against 5.10 for attendances, and 1.16 against 3.98 for admissions.
 
-### 3. Attendances were forecast too low all year, most of all in April and in the autumn
-- Average miss at 3 and 6 months ahead, all 8 areas, final test (`reports/final_test_forecasts.csv`): **3.3% too low** for attendances and 0.2% too high for admissions.
-- By month (attendances): April 4.4% too low; September 5.3%, October 4.3% and November 5.7% too low. The other months were 0.4% to 2.7% too low.
+### 3. Attendances were forecast too low, most of all in April and in the autumn
+- Average miss at 3 and 6 months ahead, all 8 areas, final test (`reports/final_test_forecasts.csv`, chosen models only): **2.3% too low** for attendances and 0.8% too low for admissions.
+- By month (attendances): April 5.1% too low; September 4.6%, October 3.8% and November 5.0% too low. The other months ranged from 1.3% too low to 1.5% too high.
 - **April** is a known weakness, probably caused by the COVID dummy (see `DESIGN.md`, end of section 4). The protocol does not allow changing the model after the test, so the app warns about it.
 - **Autumn** has no tested explanation. _Say what this means for winter planning: the forecast for the start of winter ran about 5% low. Do not offer a cause unless you check one._
 - England attendances: the app shows a warning, because the latest forecasts were 4.5% too low on average.
