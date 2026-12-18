@@ -41,8 +41,9 @@ _Write last. Three or four sentences: what was forecast, whether it beat "same m
 - Admissions: best in North West (0.16 / 0.17); weakest at 6 months in Midlands (0.63) and East of England (0.54).
 - Each region has only 10 forecasts at 3 months and 7 at 6 months in the final test, so treat these differences as a hint, not a ranking.
 
-### 5. At 12 months ahead, the forecast is no better than last year's figure
-- Final test, 12 months: attendances 0.93 against 0.94, admissions 0.45 against 0.45. Only 8 forecasts each, so this is weak evidence either way.
+### 5. At 12 months ahead, the forecasts gain little or nothing over last year's figure
+- Backtest, recent group, 12 months (352 forecasts each, `reports/backtest_scores.csv`): attendances 0.37 against 0.41 for last year's figure, with 88% of outcomes in the 80% range. Admissions 0.68 against 0.68, so no gain.
+- Final test, 12 months: attendances 0.93 against 0.94, admissions 0.45 against 0.45. Only 8 forecasts each, so this is weak evidence either way. The backtest is the better evidence.
 - Attendances at 12 months: the 80% range held only 2 of 8 outcomes (25%).
 - _This matters because the app shows 12 months. Say how far ahead a planner should rely on it (the evidence supports 3 to 6 months)._
 
