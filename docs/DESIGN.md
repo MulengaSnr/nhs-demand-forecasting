@@ -93,6 +93,13 @@ _Drafted 17 December 2026, before the test months were used by any model. The ro
 - **One run:** `make evaluate` refuses to run if results exist or anything is uncommitted, and records the commit it used.
 - **Afterwards:** the results are reported whatever they are, and no model, setting or rule is changed because of them. If a fault in the code is found, it is fixed and rerun, and both sets of results are reported with the reason.
 
+**Result** (run once, 17 December 2026, at commit `fb2bd99`; all scores are in `reports/final_test_scores.csv`):
+
+| Target | Model MASE, 3 / 6 months | Seasonal naive MASE | 80% coverage, 3 / 6 months | Meets the criterion? |
+|---|---|---|---|---|
+| Type 1 attendances | 0.38 / 0.43 | 0.59 / 0.68 | 81% / 80% | Yes |
+| Emergency admissions | 0.26 / 0.35 | 0.47 / 0.46 | 90% / 93% | **No:** more accurate than seasonal naive, but its ranges were too wide |
+
 ## 5. Models
 
 | # | Model | Why |
@@ -155,7 +162,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | 3 | Backtest harness; MASE, coverage and interval score | Claude writes the harness, the tests and, at Enock's request (changed 15 Dec 2026), the metrics; **Enock reviews** | 2 |
 | 4 | Baselines, ETS, SARIMA, COVID comparison | **Enock**, against an interface spec and tests; Claude writes seasonal naive, ETS and SARIMA, at Enock's request (changed 15 and 16 Dec 2026), and **Enock reviews** them | 5 |
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock**; Claude writes the LightGBM model and the England comparison, at Enock's request (changed 16 and 17 Dec 2026), and **Enock reviews** them | 4 |
-| 6 | Commit the test protocol, then run the final test once | **Enock** runs it; Claude drafts the protocol and writes the code, at Enock's request (changed 17 Dec 2026), and **Enock reviews** them | 1 |
+| 6 | Commit the test protocol, then run the final test once | Claude drafts the protocol, writes the code and runs the test once, at Enock's request (changed 17 Dec 2026); **Enock reviews** them | 1 |
 | 7 | Streamlit app | Claude, with Enock's review | 3 |
 | 8 | Findings, model card, README | **Enock** drafts; Claude edits | 3 |
 | | **Total** | | **≈ 25** |
