@@ -59,7 +59,7 @@ All 8 areas pooled. Backtest = recent group (352 forecasts at each horizon). Fin
 
 **At 12 months ahead:** in the backtest, attendances scored 0.37 against 0.41 for seasonal naive, and admissions 0.68 against 0.68. In the final test, with only 8 forecasts each, attendances scored 0.93 against 0.94, and admissions 0.45 against 0.45.
 
-**Bias in the final test:** at 3 and 6 months ahead, attendance forecasts were 3.3% too low on average and admission forecasts 0.2% too high (`reports/final_test_forecasts.csv`).
+**Bias in the final test:** at 3 and 6 months ahead, attendance forecasts were 2.3% too low on average and admission forecasts 0.8% too low (`reports/final_test_forecasts.csv`).
 
 Sources: `reports/backtest_scores.csv`, `reports/final_test_scores.csv`.
 
@@ -90,8 +90,8 @@ MASE is scaled within each area, so it can be compared across areas.
 - **Enock:** _note any risk of misuse, such as treating a low forecast as a reason to cut capacity, and how the app guards against it._
 
 ## Limitations and risks
-- **Attendances forecast too low in April:** 4.2% too low in the backtest and 4.4% in the final test, at 3 and 6 months ahead. The likely cause, not tested, is one COVID dummy covering March to June 2020, although April fell far more than the other months. The protocol does not allow changing the model after the test, so the app warns about it (`DESIGN.md`, end of section 4).
-- **Attendances forecast too low in the autumn of the test year:** September 5.3%, October 4.3% and November 5.7% too low. No cause has been tested.
+- **Attendances forecast too low in April:** 4.2% too low in the backtest and 5.1% in the final test, at 3 and 6 months ahead. The likely cause, not tested, is one COVID dummy covering March to June 2020, although April fell far more than the other months. The protocol does not allow changing the model after the test, so the app warns about it (`DESIGN.md`, end of section 4).
+- **Attendances forecast too low in the autumn of the test year:** September 4.6%, October 3.8% and November 5.0% too low. No cause has been tested.
 - **Coverage moved between the backtest and the final test.** Of 33 past one-year windows, coverage was in the target range at both horizons in only 2 (attendances) and 4 (admissions). One year cannot show whether the ranges are right.
 - **Short history:** 138 months, with a 13-month COVID shock in the middle.
 - **Publication lag:** NHS England publishes about 6 weeks after the end of each month, so a "1 month ahead" forecast is in practice almost 2 months ahead. This was not simulated.
