@@ -6,7 +6,9 @@ Monthly forecasts of A&E attendances and emergency admissions for England and it
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
-**Status:** complete. The final test was run once, on 17 December 2026. The Streamlit app runs locally with `make app`, and is **not hosted** yet.
+**Status:** complete. The final test was run once, on 17 December 2026.
+
+**[Try the app](https://nhs-ae-forecast.streamlit.app)**, hosted on Streamlit Community Cloud. It may take a minute to wake up if nobody has used it recently.
 
 ![The app: England attendance forecast with 80% and 95% ranges](reports/figures/app_forecast.png)
 
@@ -162,7 +164,6 @@ make forecast     # refit the final models on all data and save the 12-month for
 ```
 
 ## 14. Next steps
-- **Host the app** on Streamlit Community Cloud, so a planner can use it without installing anything.
 - **Fix the April shortfall** in a new design and a new test: give April 2020 its own COVID adjustment, and check whether that removes the bias.
 - **Find the cause of the low autumn forecasts,** for example whether demand in autumn 2026 grew faster than in earlier years.
 - **Refit monthly** as NHS England publishes new data, and track the accuracy of each new forecast.
