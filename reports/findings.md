@@ -2,8 +2,6 @@
 
 _Written for an NHS England regional urgent and emergency care planning lead: what we found, how confident we are, and what to do next._
 
-> **Draft by Claude, 26 December 2026, for Enock to review** (step 8 in `docs/DESIGN.md`). Every figure comes from the file named in brackets. Delete this note once reviewed.
-
 ## In one paragraph
 We forecast monthly type 1 A&E attendances and emergency admissions for England and its 7 regions, 12 months ahead, with ranges. In a year of data held back until the end and tested once, both forecasts were clearly more accurate than "same month last year" at 3 and 6 months ahead, which is when winter plans are committed. Beyond 6 months they add little, so months 7 to 12 are a rough guide only. The weakness a planner must know about: attendance forecasts ran about 5% too low in April and in the autumn of the test year, so plans built on them should sit towards the top of the range.
 
