@@ -1,0 +1,5 @@
+# Dependencies for Streamlit Community Cloud, which installs from the
+# entrypoint folder first. The app needs only these; the full project uses pyproject.toml.
+altair==6.4.0
+pandas==3.1.2
+streamlit==1.68.0
