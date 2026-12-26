@@ -166,7 +166,7 @@ Agreed 14 Dec 2026: **Enock writes the core analysis and model code.** Claude se
 | 5 | LightGBM global model with intervals; bottom-up vs direct | **Enock**; Claude writes the LightGBM model and the England comparison, at Enock's request (changed 16 and 17 Dec 2026), and **Enock reviews** them | 4 |
 | 6 | Commit the test protocol, then run the final test once | Claude drafts the protocol, writes the code and runs the test once, at Enock's request (changed 17 Dec 2026); **Enock reviews** them | 1 |
 | 7 | Streamlit app | Claude, with Enock's review | 3 |
-| 8 | Findings, model card, README | **Enock** drafts; Claude edits | 3 |
+| 8 | Findings, model card, README | **Enock** drafts; Claude edits. Claude drafts the findings, at Enock's request (changed 26 Dec 2026), and **Enock reviews** them | 3 |
 | | **Total** | | **≈ 25** |
 
 ## 8. Risks
